@@ -243,7 +243,85 @@ Mechanics:
 - **Responses → Sheet → Notion.** Manual copy is fine at first-wave volume; automate only if
   the volume justifies it.
 
-## 6. Privacy note (short, on the form)
+## 6. Branding — matching wolfstrategyllc.com
+
+The form is the first thing these people see from the product after the email, so it should look
+like it came from Wolfpack rather than from a Google template.
+
+### The brand palette, pulled from the live site
+
+These are the real values from wolfstrategyllc.com (a Wix site — read out of its theme
+variables), not approximations. Usage counts are how often each is actually applied to elements
+on the page, which is what separates the working palette from unused theme slots.
+
+| Role | Hex | RGB | Where it's used on the site |
+|---|---|---|---|
+| **Deep navy** — primary brand color | `#000B29` | 0, 11, 41 | Dominant dark: headers, headings, body text |
+| **White** — primary surface | `#FFFFFF` | 255, 255, 255 | Backgrounds, text on navy |
+| **Coral** — accent / CTA | `#F95954` | 249, 89, 84 | Sparingly, on calls to action |
+| **Light grey** — borders, dividers | `#BFC2CA` | 191, 194, 202 | Rules, muted surfaces |
+| **Slate** — secondary text | `#40485F` | 64, 72, 95 | Supporting copy |
+| **Grey** — tertiary text | `#808594` | 128, 133, 148 | De-emphasized copy |
+| **Chartreuse** — secondary accent | `#E4F06E` | 228, 240, 110 | Occasional highlight |
+
+**Type:** headings are **Roboto Bold**; body copy is **Montserrat**. Both are Google Fonts, which
+is lucky — Google Forms draws from that library.
+
+Worth noting the coral is used *sparingly* on the site. It reads as an accent precisely because
+it's rationed. Anything that turns it into a background or a large field would be off-brand.
+
+### What Google Forms actually lets you change
+
+This is the constraint that shapes everything below. Forms exposes **four** knobs — header image,
+one theme color, a background shade derived from it, and per-element font choices. **There is no
+custom CSS**, no second accent color, and **no dark background** — the lightest surface Forms
+offers is still light. So the goal is not to replicate the site's dark hero; it's to be
+*unmistakably the same brand* in a light context.
+
+| Knob | Setting | Why |
+|---|---|---|
+| **Theme color** | Deep navy `#000B29` (custom hex) | Forms applies the theme color to the header, the selected radio/checkbox states, **and the Submit button** — it's used *broadly*. Navy is the site's dominant color and can carry that weight. Coral cannot: making it the theme color would splash a deliberately-rationed accent across every control on the page and stop reading as Wolfpack. |
+| **Background** | The lightest shade Forms derives from navy (or plain white) | Keeps the form clean and legible; the brand comes through in the header and type. |
+| **Header font** | Roboto (Bold weight) | Matches the site's headings exactly. |
+| **Question + body font** | Montserrat if offered; **Roboto** if not | Montserrat is the site's body font, but Forms ships a *curated subset* of Google Fonts, not all of it — check the picker. Roboto is guaranteed present and already on-brand, so it's a safe fallback rather than a compromise. |
+| **Header image** | Custom banner, 1600×400 | The one place with real design freedom. This is where the brand actually lands. |
+
+### The header banner
+
+The banner does the heavy lifting, since it's the only unconstrained surface:
+
+- **1600 × 400** (Forms displays it at 800 × 200; the 2× source keeps it crisp on retina).
+- Navy `#000B29` field, Wolfpack logo/wolf mark, and the form's name in Roboto Bold white.
+- **A thin coral `#F95954` rule** — this is where the accent belongs: one deliberate stroke,
+  exactly as the site rations it. It also ties the banner to the navy Submit button at the far end
+  of the form, so the page opens and closes on brand.
+- Keep it quiet. This is a five-minute intake, not a landing page; a busy banner makes a short
+  form feel like a long one.
+- Source imagery can come from `assets/` in this repo — that's what it's there for.
+
+*Caveat:* when you upload a header image, Forms will offer to auto-pick a theme color sampled from
+it. Decline, and set the navy hex by hand — the sampler tends to land on whatever is most
+saturated, which here would be the coral.
+
+### Optional polish
+
+- **The URL is the weakest link.** A `docs.google.com/forms/...` address is the least on-brand
+  thing about the whole exercise. Wix supports a redirect on paid plans, so
+  `wolfstrategyllc.com/intake` → the form would make the link in the email look like Ry's,
+  not Google's. Nice-to-have, not a blocker.
+- **Confirmation screen** is editable text — one more chance to sound like Wolfpack rather than
+  "Your response has been recorded."
+
+### One note beyond this form
+
+The palette and type above are worth having as a **standalone brand reference** — they'll be
+wanted again for session handouts, the starter-material videos, and the eventual social content.
+For now they live here because this is what needed them first; they should graduate to their own
+document the second thing needs them.
+
+---
+
+## 7. Privacy note (short, on the form)
 
 One line above the submit button, no consent checkbox:
 
@@ -256,7 +334,7 @@ first one.
 
 ---
 
-## 7. Decisions (settled 2026-07-13)
+## 8. Decisions (settled 2026-07-13)
 
 | # | Decision | Outcome |
 |---|---|---|
@@ -266,8 +344,16 @@ first one.
 | 4 | Company name | **Optional**, not required. |
 | 5 | Confidentiality options | Add **student / education records** alongside health, financial, and legal. |
 | 6 | Optional links | Add **LinkedIn** and **GitHub** URL fields, both optional. |
+| 7 | Styling | Match wolfstrategyllc.com — navy theme color, Roboto/Montserrat, custom navy header banner with a coral rule (§6). |
 
-## 8. Deliberately out of scope for v1
+### Still open (§6)
+
+- **Custom header banner** has to be produced before the form is built — it's the only real design
+  surface, and the form looks like a Google template without it.
+- **`wolfstrategyllc.com/intake` redirect** — worth it, or is a raw Google URL fine for a
+  friends-and-family wave?
+
+## 9. Deliberately out of scope for v1
 
 - Scheduling/timezone questions — the Google appointment link already handles that.
 - Anything a session-one conversation covers better than a form.
