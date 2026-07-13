@@ -286,22 +286,38 @@ offers is still light. So the goal is not to replicate the site's dark hero; it'
 | **Question + body font** | Montserrat if offered; **Roboto** if not | Montserrat is the site's body font, but Forms ships a *curated subset* of Google Fonts, not all of it — check the picker. Roboto is guaranteed present and already on-brand, so it's a safe fallback rather than a compromise. |
 | **Header image** | Custom banner, 1600×400 | The one place with real design freedom. This is where the brand actually lands. |
 
-### The header banner
+### The header banner — built
 
-The banner does the heavy lifting, since it's the only unconstrained surface:
+The banner does the heavy lifting, since it's the only unconstrained surface. **It's made:**
+`assets/images/wolfpack-intake-header.png` (1600 × 400 — Forms displays it at 800 × 200, and the
+2× source keeps it crisp on retina).
 
-- **1600 × 400** (Forms displays it at 800 × 200; the 2× source keeps it crisp on retina).
-- Navy `#000B29` field, Wolfpack logo/wolf mark, and the form's name in Roboto Bold white.
-- **A thin coral `#F95954` rule** — this is where the accent belongs: one deliberate stroke,
-  exactly as the site rations it. It also ties the banner to the navy Submit button at the far end
-  of the form, so the page opens and closes on brand.
-- Keep it quiet. This is a five-minute intake, not a landing page; a busy banner makes a short
-  form feel like a long one.
-- Source imagery can come from `assets/` in this repo — that's what it's there for.
+It's assembled from the site's *own* art, not lookalikes:
 
-*Caveat:* when you upload a header image, Forms will offer to auto-pick a theme color sampled from
-it. Decline, and set the navy hex by hand — the sampler tends to land on whatever is most
-saturated, which here would be the coral.
+- **Navy `#000B29` field** — the site's dominant color, straight from its theme.
+- **The constellation wolf mark**, luminance-keyed off its navy plate so it composites cleanly
+  rather than arriving as a navy box.
+- **The particle-wave hero**, screened onto the navy so only its bright points survive, and faded
+  out toward the left so it never competes with the mark or the type. This is the homepage's
+  signature texture, and it's what makes the form read as *the same site* at a glance.
+- **"WOLFPACK DATA & STRATEGY"** in Roboto Bold white with light tracking, over **"AI Coaching"**
+  in Montserrat grey.
+- **A thin coral `#F95954` rule** between them — the only coral on the banner. One deliberate
+  stroke, exactly as the site rations it.
+
+Deliberately *not* on the banner: the form's own title. Forms renders the title in the card
+directly beneath the header image, so putting "AI Coaching Intake" in the banner too would just
+say it twice. The banner carries the brand; the form carries the title.
+
+It's kept quiet on purpose — this is a three-minute intake, not a landing page, and a busy banner
+makes a short form feel long.
+
+**Regenerating it:** `python tools/make-intake-banner.py` (needs `pillow`; pulls the fonts itself).
+Source art is checked into `assets/images/brand/`. Edit the script rather than the PNG.
+
+*Caveat when uploading:* Forms will offer to auto-pick a theme color sampled from the image.
+**Decline it** and set the navy hex by hand — the sampler chases the most saturated color, which
+here is exactly the coral we're rationing.
 
 ### Optional polish
 
@@ -348,10 +364,10 @@ first one.
 
 ### Still open (§6)
 
-- **Custom header banner** has to be produced before the form is built — it's the only real design
-  surface, and the form looks like a Google template without it.
 - **`wolfstrategyllc.com/intake` redirect** — worth it, or is a raw Google URL fine for a
   friends-and-family wave?
+- **Montserrat availability** in the Forms font picker — confirm in the UI when building; fall
+  back to Roboto if it isn't offered.
 
 ## 9. Deliberately out of scope for v1
 
