@@ -21,7 +21,8 @@ Budget about 25 minutes, once.
               ▼
   [ Apps Script web app ]               holds the Notion token — Step 2
               │
-              ├──▶ [ Notion database ]  AI Coaching for Professionals → Intake Responses
+              ├──▶ [ Notion database ]  AI Coaching for Professionals
+              │                          → AI Coaching Intake Responses
               └──▶ [ Google Sheet ]     raw mirror, the safety net
 ```
 
@@ -45,7 +46,7 @@ The relay writes into Notion as an **internal integration**, not as you and not 
      update. Give it the least it can do the job with.
 2. Copy the **Internal Integration Secret**. It starts `ntn_`. This is the token.
    **Do not paste it into the repo, a commit, a Notion page, or this file.**
-3. Open the **Intake Responses** database → **⋯** → **Connections** → add
+3. Open the **AI Coaching Intake Responses** database → **⋯** → **Connections** → add
    **AI Coaching Intake**.
 
    <https://www.notion.so/e60fbbb30ec8497ca4a801b2c35cf065>
@@ -68,7 +69,7 @@ The relay writes into Notion as an **internal integration**, not as you and not 
    | Property | Value |
    |---|---|
    | `NOTION_TOKEN` | the `ntn_…` secret from Step 1 |
-   | `NOTION_DATABASE_ID` | the Intake Responses database ID (in its URL — the 32-char hex chunk before the `?`) |
+   | `NOTION_DATABASE_ID` | the AI Coaching Intake Responses database ID (in its URL — the 32-char hex chunk before the `?`) |
 
    Script Properties is the right home for these: they're server-side, they're not in the
    script body, and they don't travel if the script is ever shared.

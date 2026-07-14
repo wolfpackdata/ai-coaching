@@ -90,7 +90,10 @@ def main() -> int:
     print(f"Created students/{student_id}")
     print()
     print("Next:")
-    print(f"  1. Add the student to Wolfpack Clients in Notion with Student ID = {student_id}")
+    print(f"  1. Add the student to Wolfpack Clients in Notion — real name as the")
+    print(f"     Account name, and write {student_id} into the PAGE BODY.")
+    print(f"     Not a property: a Student ID property would print the ID beside the")
+    print(f"     real name in every table view, which is the pairing we keep out of sight.")
     print(f"  2. Start a scoped session:  .\\tools\\coach.ps1 {student_id}")
     return 0
 
