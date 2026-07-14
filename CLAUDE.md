@@ -28,6 +28,20 @@ Work that touches my Notion team space follows the Wolfpack Notion SOP (the
 skills + the `wolfpackdata/wp-notion-team` repo's `docs/notion-sop/`). Nothing here
 overrides it — the live Notion team space is authoritative for icons, templates, and schema.
 
+## The intake form lives in a separate public repo
+**`wolfpackdata/ai-coaching-intake`** — public, cloned locally at `c:\wp\ai-coaching-intake`.
+A static page on GitHub Pages at `intake.wolfstrategyllc.com`, plus the Apps Script relay that
+writes responses into Notion. When the intake form comes up, **read that repo** — the code is
+there, not here.
+
+It is deliberately **not** in this repo: Pages on a private repo needs a paid plan, and making
+`ai-coaching` public would expose `students/`. Never move the form here. Never let anything
+student-related go there — it is public.
+
+Planning and rationale stay here: [planning/intake-form-plan.md](planning/intake-form-plan.md)
+(the what and why) and [planning/intake-form-runbook.md](planning/intake-form-runbook.md) (the
+how). Secrets — the Notion token, the responses — enter neither repo.
+
 ## What this repo is
 The home of Ry's **AI coaching products** — a business product, not an application. It
 holds the planning documents and the material for tutoring professionals, the image asset
