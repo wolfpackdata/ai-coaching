@@ -1,0 +1,383 @@
+/* ============================================================
+   Beginner AI Toolkit — student handout
+   Same brand values as the intake form (ai-coaching-intake/css/intake.css).
+   The palette and type are the live site's own values, not lookalikes, so a
+   student who filled in the intake recognises this page as the same product.
+
+   This is a DOCUMENT, not a form: nothing here is interactive. The checkboxes
+   are drawn squares to tick with a pen or an eye, not inputs.
+   ============================================================ */
+
+:root {
+  /* Brand — identical to the intake form */
+  --navy:       #000B29;   /* the site's dominant colour — the page itself */
+  --coral:      #F95954;   /* the accent. Rationed. See the note below. */
+  --white:      #FFFFFF;
+  --light-grey: #BFC2CA;   /* rules, dividers */
+  --grey:       #808594;   /* de-emphasised copy. 5.3:1 on navy — passes AA. */
+
+  /* Surfaces derived from the navy, so everything stays in the same family */
+  --surface:    #0A1435;   /* lifted panels — a lift off the page, not a new colour */
+  --surface-hi: #101B3F;
+  --hairline:   #222E52;   /* borders at rest: visible, not loud */
+
+  --radius: 4px;
+  --measure: 720px;        /* a little wider than the form: this is prose + a code block */
+}
+
+/* Coral discipline, in one place so it can't drift:
+   the site rations coral, which is exactly why it reads as an accent. The form
+   spends it on the focus ring, the selected state, and the submit button — all
+   interactive. This page has no interaction, so the budget doesn't transfer.
+
+   Here, coral marks THE THINGS A STUDENT MUST NOT SKIM. Four of them, and no
+   more: the student's own ID, a .callout, the note under the prompt block, and
+   the rule above the sendoff. The note earns it because of where it sits —
+   directly beneath sixty lines of monospace, which is precisely where an eye
+   slides off the page; a grey note there is a note nobody reads.
+
+   Nothing else gets coral. Not the headings, not the section numbers, not the
+   checkboxes. If a page ends up with three .callouts, they are not warnings any
+   more — they're decoration, and the accent has stopped working. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--white);
+  font-family: Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+strong { font-weight: 600; color: var(--white); }
+em { font-style: italic; }
+
+/* ---------- Masthead ---------- */
+
+/* Lifted wholesale from the intake form, mask and all — the banner's navy field
+   is the same navy as the page, so its top and left edges are already invisible;
+   the mask dissolves the right and bottom edges where the particle wave would
+   otherwise cut off hard and make the image read as a card sitting ON the page. */
+.masthead {
+  max-width: 1100px;
+  margin: 0 auto 8px;
+}
+
+.masthead__banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image:
+    linear-gradient(to right, #000 86%, transparent 100%),
+    linear-gradient(to bottom, #000 62%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to right, #000 86%, transparent 100%),
+    linear-gradient(to bottom, #000 62%, transparent 100%);
+          mask-composite: intersect;
+}
+
+@media (max-width: 700px) {
+  .masthead__banner {
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+}
+
+/* ---------- Intro ---------- */
+
+.intro { padding: 8px 0 40px; }
+
+h1 {
+  font-family: Roboto, Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 6vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+
+.intro__lede {
+  margin: 0;
+  color: var(--light-grey);
+  font-size: 17px;
+  max-width: 34em;
+}
+
+/* ---------- The ID card (Section 0) ---------- */
+
+/* Coral #1 of 2. The student's ID is the one thing on this page that is theirs
+   alone, and it is the first thing the page has to land. It gets the accent. */
+.idcard {
+  margin: 0 0 56px;
+  padding: 28px 28px 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--coral);
+  border-radius: var(--radius);
+}
+
+.idcard__label {
+  margin: 0;
+  font-family: Roboto, Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.idcard__id {
+  margin: 6px 0 14px;
+  font-family: Roboto, Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: clamp(38px, 9vw, 56px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--coral);
+}
+
+.idcard__blurb {
+  margin: 0;
+  color: var(--light-grey);
+  font-size: 15px;
+  max-width: 42em;
+}
+
+/* ---------- Sections ---------- */
+
+.section { margin: 0 0 56px; }
+
+.section__title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: Roboto, Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin: 0 0 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);   /* the site's own divider treatment */
+}
+
+/* The section number. Grey, not coral — there are six of them, and a colour used
+   six times is decoration rather than an accent. */
+.section__num {
+  flex: none;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+}
+
+.section__note {
+  margin: 16px 0 0;
+  color: var(--grey);
+  font-size: 15px;
+}
+
+/* ---------- The checklist ---------- */
+
+.checklist {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.checklist li {
+  position: relative;
+  padding: 14px 16px 14px 52px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  line-height: 1.55;
+}
+
+.checklist li + li { margin-top: 8px; }
+
+/* A drawn box. Empty, and it stays empty — there is nothing to click, and a
+   checkbox that looks clickable but isn't is worse than one that plainly isn't. */
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--light-grey);
+  border-radius: 3px;
+}
+
+.checklist p {
+  margin: 8px 0 0;
+  color: var(--grey);
+  font-size: 15px;
+}
+
+.checklist p:first-child { margin-top: 0; }
+
+/* ---------- Callout ---------- */
+
+/* Coral #2 of 2, and the reason the accent is worth having. Reserve it for the
+   thing that will actually cost the student if they get it wrong — the
+   "not inside a Project" warning is the canonical one. If a page has three of
+   these, two of them are not warnings. */
+.callout {
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  background: rgba(249, 89, 84, 0.08);
+  border: 1px solid var(--coral);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.callout p { margin: 0; }
+.callout p + p { margin-top: 10px; }
+
+.callout__title {
+  font-family: Roboto, Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin: 0 0 8px !important;
+}
+
+/* A quieter note — no coral, for context that is useful but not urgent. */
+.note {
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-left: 3px solid var(--hairline);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--light-grey);
+  font-size: 15px;
+}
+
+.note p { margin: 0; }
+.note p + p { margin-top: 10px; }
+
+/* The note that sits directly under the prompt block. It is coral, and it is the
+   one .note that is, because of where it lands: sixty lines of monospace above it
+   means the reader is already skimming by the time they reach it, and the thing
+   it says — "the blanks are deliberate, fill them in" — is the difference between
+   a student who thinks about their answers and one who pastes a template.
+   The prompt block sits on --surface-hi, so this must not: the coral wash on navy
+   is what separates the two panels instead of letting them merge into one slab. */
+.note--key {
+  background: rgba(249, 89, 84, 0.08);
+  border: 1px solid var(--coral);
+  border-left-width: 3px;
+  border-radius: var(--radius);
+  color: var(--white);
+}
+
+/* ---------- The prompt block ---------- */
+
+.prompt__label {
+  margin: 24px 0 8px;
+  font-size: 14px;
+  color: var(--grey);
+}
+
+/* Monospace, preserved whitespace, and it scrolls sideways rather than pushing
+   the page wide — a prompt with one long line must not break the layout. */
+.prompt {
+  margin: 0;
+  padding: 22px 24px;
+  background: var(--surface-hi);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;      /* wrap prose, but keep the author's line breaks */
+  word-break: break-word;
+  color: var(--white);
+  -webkit-user-select: all;   /* one click selects the whole block */
+     -moz-user-select: all;
+          user-select: all;
+}
+
+/* ---------- Sendoff ---------- */
+
+/* Closes the page. Not a section — there is nothing to do here, which is the
+   whole point: the last thing the student sees is that they finished, not another
+   list. The coral rule across the top is the page's final accent, and it's the
+   visual full stop. Keep the copy to two sentences; a victory lap that runs long
+   stops reading as a victory. */
+.sendoff {
+  margin: 64px 0 0;
+  padding: 36px 32px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--coral);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.sendoff h2 {
+  font-family: Roboto, Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: clamp(21px, 4.5vw, 27px);
+  line-height: 1.25;
+  margin: 0 0 12px;
+  color: var(--white);
+}
+
+.sendoff p {
+  margin: 0 auto;
+  max-width: 38em;
+  color: var(--light-grey);
+  font-size: 16px;
+}
+
+/* ---------- Foot ---------- */
+
+.foot {
+  margin: 56px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+  color: #4A5170;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Print ---------- */
+
+/* Some students will print this and tick it off with a pen. A dark page prints
+   as a solid block of ink, so invert it — the structure survives, the ink
+   doesn't. Coral is kept, because it's the one thing carrying meaning. */
+@media print {
+  body { background: #fff; color: #000B29; font-size: 11pt; }
+  .page { max-width: none; padding: 0; }
+  .masthead { display: none; }              /* a 1600px banner is not worth a page of toner */
+  .idcard,
+  .checklist li,
+  .prompt,
+  .note,
+  .sendoff { background: #fff; border-color: #BFC2CA; }
+  .prompt { color: #000B29; }
+  .section__note, .checklist p, .idcard__blurb, .note, .sendoff p { color: #40485F; }
+  .callout,
+  .note--key { background: #fff; border-color: var(--coral); color: #000B29; }
+  .sendoff { border-top-color: var(--coral); }
+  .section, .checklist li, .prompt, .sendoff { break-inside: avoid; }
+  .section__title { border-color: #BFC2CA; }
+}

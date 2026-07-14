@@ -83,9 +83,57 @@ The relay writes into Notion as an **internal integration**, not as you and not 
 6. Send it to Claude, or paste it yourself into `ENDPOINT` at the top of `js/intake.js` in the
    `ai-coaching-intake` repo, and push.
 
-**Re-deploying after any script edit:** *Deploy → Manage deployments → edit → Version: New
-version.* Skipping this is the classic Apps Script trap — the code changes, the URL keeps
-serving the old version, and you debug a ghost.
+### Re-deploying after any script edit — read this, it has bitten us
+
+*Deploy → Manage deployments → ✏️ → **Version: New version** → Deploy.* Skipping it is the
+classic Apps Script trap: the code changes, the URL keeps serving the old version, and you
+debug a ghost.
+
+Three things learned the hard way on 2026-07-14, when the Q10 multi-select change took
+twenty minutes to land:
+
+- **"New version" is the dropdown, not the label.** Naming the deployment `v1.1` changes
+  nothing. The **Version** dropdown defaults to the version already deployed, and pressing
+  Deploy without changing it re-publishes the *same code* under a new name. It looks like a
+  successful deploy and is a no-op.
+- **`testRelay` does not test the deployment.** The editor's Run button executes the code in
+  the editor (HEAD). The `/exec` URL executes whatever version the deployment is pinned to.
+  A green `testRelay` next to a broken form is exactly what a stale deployment looks like.
+- **Probe the endpoint to know what's actually live.** From a shell:
+
+  ```
+  curl -sS -L -H 'Content-Type: text/plain;charset=utf-8' \
+       --data-binary @payload.json \
+       'https://script.google.com/macros/s/…/exec'
+  ```
+
+  `-L` matters and `-X POST` must **not** be used: Apps Script answers with a 302, and a
+  browser re-issues that as a GET. Forcing POST across the redirect gets you a misleading
+  `411 Length Required` from Google, which looks like a broken endpoint and isn't.
+
+  The relay answers `{"ok":true}` or `{"ok":false,"error":"…"}` with the real Notion error
+  inside. **Read that error carefully — it is phrased from Notion's side.** *"Day-to-day role
+  is expected to be multi_select"* does not mean "send a multi_select"; it means *you sent a
+  `select` and this property is a `multi_select`* — i.e. the old code is still live.
+
+**Schema changes are a three-way handshake.** The page, the relay, and the Notion property
+type must agree. Deploy in this order, and nothing breaks:
+
+1. **Paste + Save** the new relay (saving does not touch the live deployment).
+2. **Flip the Notion property type.** Do this *before* running `testRelay`, which runs the
+   new code and will 400 against the old property type.
+3. **Run `testRelay`**, then delete the row it writes to *both* Notion and the Sheet.
+4. **Deploy → Manage deployments → ✏️ → Version: New version.**
+5. **Merge the page branch** — on `ai-coaching-intake`, a merge to `main` *is* the deploy.
+
+Between 2 and 4 the deployed relay is out of step with the property, so a submission in that
+window fails its Notion write and lands only in the Sheet mirror. That is the mirror doing
+its job, and it is why the window is kept short. Make the relay tolerant of both payload
+shapes (see `asArray()`) so a browser holding a cached copy of the old page can't lose
+someone's twenty-one answers to a `TypeError`.
+
+**Changing a property's type wipes its description**, and there is no API to restore it —
+re-paste it in the Notion UI afterwards.
 
 ---
 

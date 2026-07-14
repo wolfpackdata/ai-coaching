@@ -98,8 +98,8 @@ spending it on discovery."*
 9. **What's your job title?** — short text.
    → Free text on purpose. Titles are too messy to enumerate, and the *exact words* someone uses
    for their own job are useful raw material for session framing.
-10. **Which best describes what you actually do day to day?** — single select. This is the
-    coder-vs-PM axis:
+10. **Which best describes what you actually do day to day?** — **multi-select, pick up to 3**
+    (changed from single-select 2026-07-14). This is the coder-vs-PM axis:
     - I write code or build software (engineer, developer, data)
     - I manage projects, programs, or people
     - I run the business (owner, founder, executive)
@@ -111,6 +111,12 @@ spending it on discovery."*
     - Other (short text)
     → Job title and this question are *not* redundant. "Director" tells Ry nothing; this tells him
     what the person touches all day.
+    → **Up to 3, because people wear more than one hat** (Ry, 2026-07-14). A founder sells, runs
+    ops, and manages people in the same afternoon; a manager who still codes is a different
+    student from one who doesn't. Forcing a single answer made everyone look more specialised
+    than they are, and it threw away the hats — which is exactly the information session one
+    needs. The cap is 3 rather than unlimited: past three, the answer stops being *what you
+    actually do* and becomes a job description.
 11. **Roughly how many hours a week go to repetitive work you'd hand off if you could?** —
     single select: Under 2 · 2–5 · 5–10 · 10+ · Honestly, most of my week
     → This is the **ROI baseline**, and Ry has confirmed it stays. The email promises to "multiply
@@ -206,6 +212,12 @@ The point of the structure. Two derived axes, computed from answers, not asked d
 | **4 — Builder** | 5–6 | Automation, tool-calling, agents, code |
 
 **Role track** (from Q10 + Q16, corroborated by Q6 if a GitHub link is given):
+
+Q10 now returns **up to three hats**, so the track is decided by whether *building software is
+among them* — not by whether it's the only one. A founder who also writes code is a **Builder**:
+that's the hat the coaching has to be pitched at, because it's the one the other two tracks
+don't cover. The remaining hats aren't discarded — they're what session one actually talks
+about.
 
 - **Builder** — codes regularly. Wants leverage on real engineering work.
 - **Technical-adjacent** — no code, strong with data/spreadsheets/systems. The biggest and most
