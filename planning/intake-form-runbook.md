@@ -45,10 +45,15 @@ The relay writes into Notion as an **internal integration**, not as you and not 
      update. Give it the least it can do the job with.
 2. Copy the **Internal Integration Secret**. It starts `ntn_`. This is the token.
    **Do not paste it into the repo, a commit, a Notion page, or this file.**
-3. Open the **Intake Responses** database (on the AI Coaching for Professionals product page)
-   → **⋯** → **Connections** → add **AI Coaching Intake**.
-   Without this the integration can see nothing, and the write fails with "object not found" —
-   which looks like a bug and is actually a permissions gap.
+3. Open the **Intake Responses** database → **⋯** → **Connections** → add
+   **AI Coaching Intake**.
+
+   <https://www.notion.so/e60fbbb30ec8497ca4a801b2c35cf065>
+   (It sits on the *AI Coaching for Professionals* product page. Its 32-character ID is
+   that last chunk of the URL — that's the `NOTION_DATABASE_ID` for Step 2.)
+
+   Without this connection the integration can see nothing, and the write fails with
+   "object not found" — which reads like a bug and is actually a permissions gap.
 
 ---
 
@@ -83,25 +88,32 @@ serving the old version, and you debug a ghost.
 
 ---
 
-## Step 3 — Point the domain at it (5 min + DNS wait)
+## Step 3 — Point the domain at it (one DNS record)
 
-GitHub Pages serves the repo at `wolfpackdata.github.io/ai-coaching-intake` the moment it's
-enabled. This step is what makes the link in the email say `wolfstrategyllc.com`.
+**Already done:** the repo exists, the page is pushed, GitHub Pages is enabled and has
+built, and the `CNAME` file is committed — so GitHub already knows the site answers to
+`intake.wolfstrategyllc.com`. `wolfpackdata.github.io/ai-coaching-intake` currently
+redirects there.
 
-1. **In the Wix DNS panel** for wolfstrategyllc.com, add one record:
+**What's left is one record, and only you can add it.**
+
+1. **In the Wix DNS panel** for wolfstrategyllc.com:
 
    | Type | Host / Name | Points to |
    |---|---|---|
    | `CNAME` | `intake` | `wolfpackdata.github.io` |
 
-   Note the target is the **user** domain (`wolfpackdata.github.io`), *not* the project path.
-   GitHub routes to the right repo using the `CNAME` file in it, which is already committed.
+   The target is the **user** domain (`wolfpackdata.github.io`) — *not* the project path.
+   GitHub routes to the right repo using the committed `CNAME` file. Pointing it at
+   `wolfpackdata.github.io/ai-coaching-intake` is the common mistake and it will not work;
+   a CNAME record takes a hostname, not a path.
 
-2. **In the repo:** Settings → Pages → Custom domain → `intake.wolfstrategyllc.com` → Save.
-   Then tick **Enforce HTTPS** once the certificate is issued (GitHub does this automatically;
-   it can take up to an hour after DNS resolves — the tickbox is greyed out until then).
+2. Once it resolves, tick **Enforce HTTPS** in the repo's Settings → Pages. GitHub issues
+   the certificate automatically, but the tickbox stays greyed out until DNS resolves — up
+   to an hour after that. Nothing is broken during the wait; the domain simply doesn't
+   answer yet.
 
-DNS can take anywhere from ten minutes to a few hours. Nothing is broken during that window.
+DNS propagation takes anywhere from ten minutes to a few hours.
 
 ---
 
