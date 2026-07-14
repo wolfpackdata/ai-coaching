@@ -243,6 +243,29 @@ Mechanics:
 - **Responses → Sheet → Notion.** Manual copy is fine at first-wave volume; automate only if
   the volume justifies it.
 
+### Where it's hosted (Ry, 2026-07-13)
+
+The form is **not linked as a raw `docs.google.com` URL.** It's embedded in a page on
+**wolfstrategyllc.com** that is published but **kept off the nav menu** — reachable only by the
+link in the email. The URL in the email is `wolfstrategyllc.com/ai-coaching-intake`, which
+promotes the "optional polish" item in §6 to a requirement.
+
+This wraps the form in the site's own header and footer, so the first thing a recipient sees is
+Ry's site rather than Google's chrome. The form *inside* the frame is still a Google Form and
+still looks like one — an iframe can't be restyled from outside. The brand work that lands is
+the site wrapper, the banner, the navy theme, and the type.
+
+Two consequences worth naming:
+
+- **The 21 questions are built by script, not by hand.** `tools/build-intake-form.gs` constructs
+  the whole form and links the response sheet. Google exposes no API for a form's *theme* —
+  colour, header image, fonts are all UI-only — so the styling stays a manual step.
+- **The iframe height is hard-coded.** A cross-origin iframe can't report its own height, so the
+  embed carries a fixed height that has to be tuned by eye once. Get it wrong and the form
+  scrolls *inside* a page that also scrolls, which feels broken on a phone.
+
+Step-by-step: [intake-form-runbook.md](intake-form-runbook.md).
+
 ## 6. Branding — matching wolfstrategyllc.com
 
 The form is the first thing these people see from the product after the email, so it should look
@@ -321,10 +344,10 @@ here is exactly the coral we're rationing.
 
 ### Optional polish
 
-- **The URL is the weakest link.** A `docs.google.com/forms/...` address is the least on-brand
-  thing about the whole exercise. Wix supports a redirect on paid plans, so
-  `wolfstrategyllc.com/intake` → the form would make the link in the email look like Ry's,
-  not Google's. Nice-to-have, not a blocker.
+- ~~**The URL is the weakest link.**~~ **Settled — and gone further than a redirect.** A
+  `docs.google.com/forms/...` address was the least on-brand thing about the exercise. Rather
+  than redirect to it, the form is now *embedded* on the site at
+  `wolfstrategyllc.com/ai-coaching-intake`, off the nav. See §5.
 - **Confirmation screen** is editable text — one more chance to sound like Wolfpack rather than
   "Your response has been recorded."
 
@@ -361,13 +384,16 @@ first one.
 | 5 | Confidentiality options | Add **student / education records** alongside health, financial, and legal. |
 | 6 | Optional links | Add **LinkedIn** and **GitHub** URL fields, both optional. |
 | 7 | Styling | Match wolfstrategyllc.com — navy theme color, Roboto/Montserrat, custom navy header banner with a coral rule (§6). |
+| 8 | Hosting | **Embed it on the site**, on a published page that's **off the nav** — `wolfstrategyllc.com/ai-coaching-intake`. Not a raw Google URL. Live site, not the sandbox. (§5) |
+
+This settles the redirect question that §6 left open, and settles it harder than a redirect: the
+form is hosted on the site rather than pointed at from it.
 
 ### Still open (§6)
 
-- **`wolfstrategyllc.com/intake` redirect** — worth it, or is a raw Google URL fine for a
-  friends-and-family wave?
 - **Montserrat availability** in the Forms font picker — confirm in the UI when building; fall
   back to Roboto if it isn't offered.
+- **Iframe height** — needs one pass of tuning by eye in the Wix editor (see the runbook).
 
 ## 9. Deliberately out of scope for v1
 
