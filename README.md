@@ -22,12 +22,12 @@ A coding element that outgrows `tools/` graduates to its own repository.
 ## Students
 
 Students are identified **only** by a student ID — a last initial plus a global
-enrollment number, e.g. `M000001`. No student's real name appears anywhere in this
+enrollment number, e.g. `M101`. No student's real name appears anywhere in this
 repo; the ID → name mapping lives in the Wolfpack Clients database in Notion.
 
 ```powershell
 python tools/new-student.py Miller   # create the next student folder
-.\tools\coach.ps1 M000001            # open a session scoped to that student
+.\tools\coach.ps1 M101               # open a session scoped to that student
 ```
 
 A scoped session can see the student it's scoped to and the shared product context — and

@@ -53,9 +53,9 @@ following around the product — not in active use yet.
 
 ## Students and anonymity
 Per-student work lives in `students/<STUDENT-ID>/`, where a student ID is the first
-initial of the student's last name plus a **6-digit global enrollment counter** — the
-number counts every student ever enrolled, regardless of initial, so the third student
-ever taken on is `#000003` whatever their name (`M000001`, `E000002`, `M000003`). IDs are
+initial of the student's last name plus a **3-digit global enrollment counter starting at
+101** — the number counts every student ever enrolled, regardless of initial, so the third
+student ever taken on is `#103` whatever their name (`M101`, `E102`, `M103`). IDs are
 permanent and never reused.
 
 ### The anonymity rule
@@ -107,7 +107,7 @@ and the product's context but can see only that one student. A `PreToolUse` hook
 
 At the end of a session, update `profile.md` — **Current focus** and **Next up** — and
 write the session note. That is what the next session reads first. Commits touching a
-student reference the **ID only** (`docs(students): session notes for M000001`), on a
+student reference the **ID only** (`docs(students): session notes for M101`), on a
 `session/<ID>-<date>` branch.
 
 Full operating procedure for tutors: **Scoped Student Session How-To** in Notion, under the

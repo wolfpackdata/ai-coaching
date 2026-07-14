@@ -10,11 +10,11 @@
     hard-blocks any reach into another student's folder.
 
 .EXAMPLE
-    .\tools\coach.ps1 M000001
+    .\tools\coach.ps1 M101
 #>
 param(
-    [Parameter(Mandatory = $true, HelpMessage = "Student ID, e.g. M000001")]
-    [ValidatePattern('^[A-Z]\d{6}$')]
+    [Parameter(Mandatory = $true, HelpMessage = "Student ID, e.g. M101")]
+    [ValidatePattern('^[A-Z]\d{3}$')]
     [string]$StudentId
 )
 

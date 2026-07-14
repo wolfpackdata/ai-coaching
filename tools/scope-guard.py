@@ -39,8 +39,8 @@ import re
 import sys
 from pathlib import Path
 
-ID_RE = re.compile(r"^[A-Z]\d{6}$")
-ANY_ID_RE = re.compile(r"\b[A-Z]\d{6}\b")
+ID_RE = re.compile(r"^[A-Z]\d{3}$")
+ANY_ID_RE = re.compile(r"\b[A-Z]\d{3}\b")
 
 # Where each tool keeps the thing it is about to touch. Anything not listed here
 # takes no path and is none of this guard's business.

@@ -24,12 +24,12 @@ it out of the repo entirely.
 
 ## Student ID format
 
-`<Last-initial><6-digit number>` — e.g. `M000001`.
+`<Last-initial><3-digit number>` — e.g. `M101`.
 
 - The letter is the **first initial of the student's last name**, uppercase.
-- The number is a **single global enrollment counter**, zero-padded to 6 digits.
-  It counts *all* students in order of signup, regardless of initial. So the
-  third student ever enrolled is `#000003` whatever their last name is.
+- The number is a **single global enrollment counter** that starts at 101. It
+  counts *all* students in order of signup, regardless of initial. So the third
+  student ever enrolled is `#103` whatever their last name is.
 - IDs are permanent and are never reused, even if a student leaves.
 
 Do not hand-create a student folder. Run `python tools/new-student.py <initial>`
