@@ -97,16 +97,30 @@ redirects there.
 
 **What's left is one record, and only you can add it.**
 
-1. **In the Wix DNS panel** for wolfstrategyllc.com:
+1. **In the GoDaddy DNS panel** for wolfstrategyllc.com —
+   **My Products → wolfstrategyllc.com → DNS → Add New Record**:
 
-   | Type | Host / Name | Points to |
-   |---|---|---|
-   | `CNAME` | `intake` | `wolfpackdata.github.io` |
+   | Type | Name | Value | TTL |
+   |---|---|---|---|
+   | `CNAME` | `intake` | `wolfpackdata.github.io` | default (1 hour) |
 
-   The target is the **user** domain (`wolfpackdata.github.io`) — *not* the project path.
-   GitHub routes to the right repo using the committed `CNAME` file. Pointing it at
-   `wolfpackdata.github.io/ai-coaching-intake` is the common mistake and it will not work;
-   a CNAME record takes a hostname, not a path.
+   **GoDaddy, not Wix.** The domain's nameservers are `ns31`/`ns32.domaincontrol.com` —
+   GoDaddy's — so GoDaddy is authoritative for DNS, *even though Wix serves the site
+   itself* (the apex `A` record points at `185.230.63.107`, a Wix IP). Editing DNS in the
+   Wix panel does nothing. Registrar and host are not the same thing, and this domain
+   splits them.
+
+   **Name is just `intake`** — not `intake.wolfstrategyllc.com`. GoDaddy appends the
+   domain for you, so entering the full host silently creates
+   `intake.wolfstrategyllc.com.wolfstrategyllc.com`.
+
+   **Value is the bare hostname** (`wolfpackdata.github.io`) — the *user* domain, not the
+   project path. GitHub routes to the right repo using the committed `CNAME` file.
+   Pointing it at `wolfpackdata.github.io/ai-coaching-intake` is the common mistake and it
+   will not work; a CNAME record takes a hostname, not a path.
+
+   **Leave the existing apex `A` record alone.** That's the live wolfstrategyllc.com on
+   Wix. Adding a subdomain doesn't touch it.
 
 2. Once it resolves, tick **Enforce HTTPS** in the repo's Settings → Pages. GitHub issues
    the certificate automatically, but the tickbox stays greyed out until DNS resolves — up
