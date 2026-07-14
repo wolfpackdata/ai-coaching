@@ -13,6 +13,11 @@ The ID → real name mapping lives **outside this repo**, in the Wolfpack Client
 database in Notion. If you need to know who a student ID belongs to, look it up
 there; never write the answer back into a file here.
 
+In Notion, the real name is the client page's `Account name` and the **student ID
+is in the body of the page, not a property** — deliberately, so the two never sit
+side by side in a table view. Wolfpack Clients:
+<https://app.notion.com/p/399c70e5c7b480a686e8c181abb0be07>
+
 If a student hands over material that carries their name inside it (a résumé, an
 email thread, a screenshot), either redact it before it lands in `work/`, or keep
 it out of the repo entirely.

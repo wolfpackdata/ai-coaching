@@ -50,6 +50,18 @@ a file name, not in file contents, not in a commit message. Students are referre
 by their ID. The ID → name mapping lives outside the repo, in the **Wolfpack Clients**
 database in Notion, and only there.
 
+The student's real name is the client page's **`Account name`** (the title). Their student
+ID goes **in the body of that page — not in a property.** Wolfpack Clients has no student
+ID property, and one should not be added: a property would surface the ID next to the name
+in every table view, board, and relation chip, which is exactly the pairing this scheme
+keeps out of casual sight. Body text has to be opened deliberately.
+
+Wolfpack Clients:
+<https://app.notion.com/p/399c70e5c7b480a686e8c181abb0be07>
+
+To resolve an ID → a person, open the client pages and read their bodies; the mapping is
+never written back into this repo.
+
 This holds even when a name comes up in conversation. If Ry or a tutor says a student's
 name aloud in a session, **do not write it into a file** — keep using the ID. If a student
 supplies material that carries their name inside it (a résumé, an email thread, a

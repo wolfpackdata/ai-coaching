@@ -28,6 +28,14 @@ The ID → name mapping lives in the **Wolfpack Clients database in Notion**, an
 only there. That keeps this repository fully anonymized: it can be shared, opened,
 or handed to a collaborator without exposing a single client.
 
+On the Notion side, the student's real name is the client page's `Account name`
+(its title), and the **student ID lives in the body of that page — not in a
+property.** There is deliberately no student-ID property: a property would print
+the ID beside the name in every table view, board, and relation chip. Keeping it
+in the body means someone has to open the page on purpose to connect the two.
+
+Wolfpack Clients: <https://app.notion.com/p/399c70e5c7b480a686e8c181abb0be07>
+
 ## Adding a student
 
 From the repo root:
@@ -37,9 +45,10 @@ python tools/new-student.py Miller     # or just: python tools/new-student.py M
 ```
 
 It works out the next ID, copies `_template/` into place, and stamps the ID into
-the new folder's files. Then add the student to Wolfpack Clients in Notion and set
-their **Student ID** property to the new ID. Don't create the folder by hand — the
-template carries the scope guard, and a hand-made folder won't have it.
+the new folder's files. Then add the student to Wolfpack Clients in Notion — real
+name as the `Account name`, and the new **student ID written into the page body**.
+Don't create the folder by hand — the template carries the scope guard, and a
+hand-made folder won't have it.
 
 ## Running a scoped session
 
