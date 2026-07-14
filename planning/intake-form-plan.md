@@ -1,7 +1,8 @@
 # Intake Form — Planning Document
 
-**Status:** Approved in principle by Ry (2026-07-13). Ready to build.
-**Date:** 2026-07-13
+**Status:** Approved by Ry (2026-07-13). In build.
+**Date:** 2026-07-13 · **Platform revised 2026-07-13** — Google Forms → a hand-built page on
+GitHub Pages (§5, §8).
 **Feeds:** the first-wave friends + family coaching email ("Once you book, I'll send a quick
 intake so I can tailor the session to you").
 
@@ -225,46 +226,80 @@ before the starter kit is chosen, not after.
 
 ## 5. Platform and mechanics
 
-**Google Forms** (confirmed by Ry). Free, already in the Google stack the scheduling link lives
-in, responses land in a Sheet automatically, and it reliably takes 30 seconds on a phone. Tally or
-Typeform look nicer and are worth revisiting if the form ever becomes public-facing marketing —
-but for a friends-and-family wave, prettier is not better, and Google Forms is the fastest path to
-sending the email this week.
+**A standalone web page, hand-built, hosted free on GitHub Pages** (Ry, 2026-07-13). This
+replaces the earlier Google Forms decision, and it replaces the plan to iframe that form into a
+Wix page. Both of those were shaped by the same thing — accepting somebody else's form product
+and then trying to make it look like ours. The page removes the constraint instead of working
+around it.
 
-Mechanics:
+What that buys:
 
-- **One page, five titled sections** — visible progress, no "next" clicks between pages.
+- **Total design control.** No theme picker, no single accent colour applied to every control,
+  no forced light background. The page can be the site's dark navy, with the site's own art and
+  type, because it's our CSS. The form doesn't *resemble* wolfstrategyllc.com — it's built from
+  the same values.
+- **No third party in the middle.** Nothing says "Google" or "Wix" to the person filling it in.
+- **It's ours, and it's in git.** The form is code. It gets reviewed, versioned, and reused —
+  the post-session feedback form (§9) becomes a fork of this rather than a fresh build.
+
+What it costs: the parts a form product gives you free — validation, storage, spam handling —
+we now own. That's the honest trade, and it's the reason for the relay in §5.2.
+
+### 5.1 The page
+
+- **Its own public repo**, `wolfpackdata/ai-coaching-intake`, served by GitHub Pages.
+  It **cannot** live in this repo: Pages on a private repo needs a paid plan, and making
+  `ai-coaching` public would expose `students/` — the exact thing the anonymity rule exists to
+  prevent. A public repo holding a public form is the right shape anyway.
+- **URL: `intake.wolfstrategyllc.com`**, via one CNAME record pointed at GitHub Pages. The link
+  in the coaching email is on Ry's own domain and says nothing about GitHub.
+- **One page, five titled sections.** No wizard. Five short screens *feel* shorter than one long
+  page, but a half-finished wizard is easier to abandon than a half-scrolled page, and it's more
+  code and more to break on a phone. Scroll wins.
+- **Dark, like the site** — navy `#000B29`, the wolf mark and the particle wave in the header,
+  coral `#F95954` on exactly one thing: the Submit button. See §6.
 - **No conditional/branching logic in v1.** It saves a handful of seconds and costs real build
   and maintenance time. Revisit only if the form gets long.
-- **Collect email as a form field, not via Google sign-in.** Sign-in requirement is friction and
-  some recipients won't have a Google account.
-- **Confirmation screen** should restate what happens next: *"Thanks — I'll have your starter
-  material out shortly, and I'll come to our first session having already read this."*
-- **Responses → Sheet → Notion.** Manual copy is fine at first-wave volume; automate only if
-  the volume justifies it.
+- **Mobile first.** Most people will fill this in on a phone, from an email.
+- **Inline confirmation**, not a redirect: *"Thanks — I'll have your starter material out
+  shortly, and I'll come to our first session having already read this."*
+- **No cookies, no analytics, no trackers.** Nothing about an intake form needs them, and their
+  absence is worth more than the data would be.
 
-### Where it's hosted (Ry, 2026-07-13)
+### 5.2 Where the answers go
 
-The form is **not linked as a raw `docs.google.com` URL.** It's embedded in a page on
-**wolfstrategyllc.com** that is published but **kept off the nav menu** — reachable only by the
-link in the email. The URL in the email is `wolfstrategyllc.com/ai-coaching-intake`, which
-promotes the "optional polish" item in §6 to a requirement.
+GitHub Pages is static — it serves files and nothing else. So the form has to POST somewhere,
+and that somewhere cannot be Notion directly: Notion's API requires a secret token, and anything
+a static page holds is readable by anyone who views source. A token in the page's JavaScript is a
+public token — it would hand any visitor write access to the Wolfpack workspace. (Notion also
+refuses browser-origin calls outright, so it wouldn't even work.)
 
-This wraps the form in the site's own header and footer, so the first thing a recipient sees is
-Ry's site rather than Google's chrome. The form *inside* the frame is still a Google Form and
-still looks like one — an iframe can't be restyled from outside. The brand work that lands is
-the site wrapper, the banner, the navy theme, and the type.
+Hence a **relay**: a small Google Apps Script web app that holds the token server-side.
 
-Two consequences worth naming:
+```
+  [ intake.wolfstrategyllc.com ]        the static page, holds no secrets
+              │  POST (JSON)
+              ▼
+  [ Apps Script web app ]               holds the Notion token in Script Properties
+              │
+              ├──▶ [ Notion database ]  on the AI Coaching for Professionals product page
+              │                          — the working copy, one row per respondent
+              │
+              └──▶ [ Google Sheet ]     raw mirror — the safety net
+```
 
-- **The 21 questions are built by script, not by hand.** `tools/build-intake-form.gs` constructs
-  the whole form and links the response sheet. Google exposes no API for a form's *theme* —
-  colour, header image, fonts are all UI-only — so the styling stays a manual step.
-- **The iframe height is hard-coded.** A cross-origin iframe can't report its own height, so the
-  embed carries a fixed height that has to be tuned by eye once. Get it wrong and the form
-  scrolls *inside* a page that also scrolls, which feels broken on a phone.
+- **Notion is the destination**, on the product page. This kills the "copy responses into Notion
+  by hand" step the earlier plan accepted: the responses arrive *already* in the place the
+  coaching work happens.
+- **The Sheet is a mirror, not a workflow.** It exists so that a botched Notion write, a schema
+  change, or a token that quietly expires can never lose a response. It costs about ten lines,
+  and it's ignored until the day it isn't.
+- **The token never enters the repo.** It lives in Apps Script's Script Properties. The repo is
+  public; this is not a detail to get casual about.
+- **Spam:** a honeypot field plus a minimum time-to-complete check. The endpoint is public, so
+  something will eventually find it. Neither costs the real respondent anything.
 
-Step-by-step: [intake-form-runbook.md](intake-form-runbook.md).
+Step-by-step build and deploy: [intake-form-runbook.md](intake-form-runbook.md).
 
 ## 6. Branding — matching wolfstrategyllc.com
 
@@ -287,37 +322,47 @@ on the page, which is what separates the working palette from unused theme slots
 | **Grey** — tertiary text | `#808594` | 128, 133, 148 | De-emphasized copy |
 | **Chartreuse** — secondary accent | `#E4F06E` | 228, 240, 110 | Occasional highlight |
 
-**Type:** headings are **Roboto Bold**; body copy is **Montserrat**. Both are Google Fonts, which
-is lucky — Google Forms draws from that library.
+**Type:** headings are **Roboto Bold**; body copy is **Montserrat**. Both are Google Fonts, so
+both are free to serve — but see the self-hosting note below.
 
 Worth noting the coral is used *sparingly* on the site. It reads as an accent precisely because
 it's rationed. Anything that turns it into a background or a large field would be off-brand.
 
-### What Google Forms actually lets you change
+### The design, now that nothing is constraining it
 
-This is the constraint that shapes everything below. Forms exposes **four** knobs — header image,
-one theme color, a background shade derived from it, and per-element font choices. **There is no
-custom CSS**, no second accent color, and **no dark background** — the lightest surface Forms
-offers is still light. So the goal is not to replicate the site's dark hero; it's to be
-*unmistakably the same brand* in a light context.
+The earlier drafts of this section were an exercise in damage control: Google Forms gives you one
+theme colour, no custom CSS, and no dark background, so the plan was to *survive* that gracefully.
+None of it applies any more. The page is ours, so the rule is simply: **build it from the site's
+own values.**
 
-| Knob | Setting | Why |
-|---|---|---|
-| **Theme color** | Deep navy `#000B29` (custom hex) | Forms applies the theme color to the header, the selected radio/checkbox states, **and the Submit button** — it's used *broadly*. Navy is the site's dominant color and can carry that weight. Coral cannot: making it the theme color would splash a deliberately-rationed accent across every control on the page and stop reading as Wolfpack. |
-| **Background** | The lightest shade Forms derives from navy (or plain white) | Keeps the form clean and legible; the brand comes through in the header and type. |
-| **Header font** | Roboto (Bold weight) | Matches the site's headings exactly. |
-| **Question + body font** | Montserrat if offered; **Roboto** if not | Montserrat is the site's body font, but Forms ships a *curated subset* of Google Fonts, not all of it — check the picker. Roboto is guaranteed present and already on-brand, so it's a safe fallback rather than a compromise. |
-| **Header image** | Custom banner, 1600×400 | The one place with real design freedom. This is where the brand actually lands. |
+| Surface | Treatment |
+|---|---|
+| **Page** | Navy `#000B29`. The site is dark; the form is dark. This is the single biggest reason it will read as the same product rather than a form someone linked you to. |
+| **Header** | The existing banner (below), full-bleed. Its navy field is the *same* navy as the page, so it dissolves into the page instead of sitting on it as a rectangle. |
+| **Section headers** | Roboto Bold, white, with a thin light-grey `#BFC2CA` rule — the site's own divider treatment. |
+| **Questions** | Montserrat, white. Help text in grey `#808594`. |
+| **Inputs** | Slightly lifted surfaces on the navy, light-grey border, white text. Focus state is the one place a second colour earns its keep — a coral hairline, so the field you're in is unambiguous. |
+| **Radio / checkbox** | Custom-drawn. Selected state fills coral. This is a *small* amount of coral on a *chosen* item — the site's own logic for the colour. |
+| **Submit** | Coral `#F95954`, full width. The single loudest thing on the page, and the only large coral field. |
+| **Chartreuse `#E4F06E`** | Held in reserve. Used for nothing here. It's the site's rarest colour and a 21-field form is not the place to spend it. |
 
-### The header banner — built
+Two things to get right in the build, both of which a form product would have handled for us:
 
-The banner does the heavy lifting, since it's the only unconstrained surface. **It's made:**
-`assets/images/wolfpack-intake-header.png` (1600 × 400 — Forms displays it at 800 × 200, and the
-2× source keeps it crisp on retina).
+- **Self-host the two fonts** rather than hotlinking Google Fonts. A form that promises "I won't
+  share your data" while calling out to Google on every page load is telling on itself. Two woff2
+  files, no external requests, and the page renders faster.
+- **Accessible contrast.** White on `#000B29` is fine, but grey `#808594` help text on navy is
+  marginal — it needs lightening for body use, and the coral needs checking against navy for the
+  focus ring. Don't ship a dark theme without running the numbers.
 
-It's assembled from the site's *own* art, not lookalikes:
+### The header banner — already built, and it still fits
 
-- **Navy `#000B29` field** — the site's dominant color, straight from its theme.
+`assets/images/wolfpack-intake-header.png` (1600 × 400). It was made for the Google Forms header
+and it survives the platform change intact, because it was assembled from the site's *own* art
+rather than designed around Forms' constraints:
+
+- **Navy `#000B29` field** — the site's dominant colour, straight from its theme. On a navy page
+  it now composites *seamlessly*, which is better than it ever looked on Forms' white card.
 - **The constellation wolf mark**, luminance-keyed off its navy plate so it composites cleanly
   rather than arriving as a navy box.
 - **The particle-wave hero**, screened onto the navy so only its bright points survive, and faded
@@ -328,9 +373,8 @@ It's assembled from the site's *own* art, not lookalikes:
 - **A thin coral `#F95954` rule** between them — the only coral on the banner. One deliberate
   stroke, exactly as the site rations it.
 
-Deliberately *not* on the banner: the form's own title. Forms renders the title in the card
-directly beneath the header image, so putting "AI Coaching Intake" in the banner too would just
-say it twice. The banner carries the brand; the form carries the title.
+Deliberately *not* on the banner: the form's own title. The page renders the title beneath the
+banner, so putting "AI Coaching Intake" in the image too would just say it twice.
 
 It's kept quiet on purpose — this is a three-minute intake, not a landing page, and a busy banner
 makes a short form feel long.
@@ -338,18 +382,16 @@ makes a short form feel long.
 **Regenerating it:** `python tools/make-intake-banner.py` (needs `pillow`; pulls the fonts itself).
 Source art is checked into `assets/images/brand/`. Edit the script rather than the PNG.
 
-*Caveat when uploading:* Forms will offer to auto-pick a theme color sampled from the image.
-**Decline it** and set the navy hex by hand — the sampler chases the most saturated color, which
-here is exactly the coral we're rationing.
+~~*Caveat when uploading:* Forms will auto-sample a theme colour from the image — decline it.~~
+Moot. There is no theme picker to fight with any more.
 
-### Optional polish
+### Now possible, where it wasn't before
 
-- ~~**The URL is the weakest link.**~~ **Settled — and gone further than a redirect.** A
-  `docs.google.com/forms/...` address was the least on-brand thing about the exercise. Rather
-  than redirect to it, the form is now *embedded* on the site at
-  `wolfstrategyllc.com/ai-coaching-intake`, off the nav. See §5.
-- **Confirmation screen** is editable text — one more chance to sound like Wolfpack rather than
-  "Your response has been recorded."
+- **A real confirmation state**, in the page, in the brand — not a grey Google line reading "Your
+  response has been recorded."
+- **Inline validation** that speaks like a person rather than like a validator.
+- **The form as a reusable asset.** The post-session feedback form (§9) is now a fork of this
+  page, not a second build from scratch.
 
 ### One note beyond this form
 
@@ -373,27 +415,43 @@ first one.
 
 ---
 
-## 8. Decisions (settled 2026-07-13)
+## 8. Decisions
+
+### Settled (2026-07-13)
 
 | # | Decision | Outcome |
 |---|---|---|
 | 1 | Form length | **Keep it.** ~21 fields / ~3:30 is fine. |
-| 2 | Platform | **Google Forms.** |
-| 3 | Hours-on-tedious-work question (Q11) | **Keep.** It's the ROI baseline. |
-| 4 | Company name | **Optional**, not required. |
-| 5 | Confidentiality options | Add **student / education records** alongside health, financial, and legal. |
-| 6 | Optional links | Add **LinkedIn** and **GitHub** URL fields, both optional. |
-| 7 | Styling | Match wolfstrategyllc.com — navy theme color, Roboto/Montserrat, custom navy header banner with a coral rule (§6). |
-| 8 | Hosting | **Embed it on the site**, on a published page that's **off the nav** — `wolfstrategyllc.com/ai-coaching-intake`. Not a raw Google URL. Live site, not the sandbox. (§5) |
+| 2 | Hours-on-tedious-work question (Q11) | **Keep.** It's the ROI baseline. |
+| 3 | Company name | **Optional**, not required. |
+| 4 | Confidentiality options | Add **student / education records** alongside health, financial, and legal. |
+| 5 | Optional links | Add **LinkedIn** and **GitHub** URL fields, both optional. |
+| 6 | **Platform** | **A standalone web page**, hand-built, hosted free on **GitHub Pages** from its own public repo `wolfpackdata/ai-coaching-intake`. (§5) |
+| 7 | **URL** | **`intake.wolfstrategyllc.com`** — GitHub Pages behind a CNAME on Ry's own domain. (§5.1) |
+| 8 | **Look** | **Dark, like the site.** Navy page, the existing banner, coral on the Submit button and the selected states only. (§6) |
+| 9 | **Layout** | **One page, five sections.** No wizard. (§5.1) |
+| 10 | **Responses** | **→ a Notion database** on the AI Coaching for Professionals product page, **mirrored to a Google Sheet** as a safety net. Written by an Apps Script relay that holds the token server-side. (§5.2) |
 
-This settles the redirect question that §6 left open, and settles it harder than a redirect: the
-form is hosted on the site rather than pointed at from it.
+### Superseded — and why it's recorded rather than deleted
 
-### Still open (§6)
+The platform was decided twice before, and both earlier answers were reasonable *given what was
+being optimized for at the time*. Keeping the trail matters, because the reasoning is what
+generalizes to the next build.
 
-- **Montserrat availability** in the Forms font picker — confirm in the UI when building; fall
-  back to Roboto if it isn't offered.
-- **Iframe height** — needs one pass of tuning by eye in the Wix editor (see the runbook).
+| Superseded decision | Why it looked right | Why it's gone |
+|---|---|---|
+| **Google Forms**, linked from the email | Fastest path to sending the email this week. Free, in the Google stack, responses land in a Sheet. | Prettier isn't better — until the form is the *first thing* a prospective client sees from the product. Then it is. |
+| **Google Form iframed into a hidden Wix page** | Puts the form on Ry's domain, wraps it in the site's chrome. | Solves the URL and solves nothing else. An iframe can't be restyled from outside, so the form *inside* it still looked like a Google Form. It was a costume, not a rebuild. |
+
+Both were attempts to make somebody else's form product look like ours. The current decision
+stops negotiating with the constraint and removes it. The cost — we now own validation, storage,
+and spam handling — is real, and it's paid in §5.2.
+
+### Still open
+
+- **Iframe height** — moot; there is no iframe.
+- **Montserrat in the Forms font picker** — moot; we serve the fonts ourselves.
+- **Contrast pass** on the dark theme (grey help text on navy is marginal — see §6).
 
 ## 9. Deliberately out of scope for v1
 

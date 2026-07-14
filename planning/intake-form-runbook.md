@@ -1,104 +1,140 @@
-# Intake Form — Build Runbook
+# Intake Form — Build & Deploy Runbook
 
 **Companion to:** [intake-form-plan.md](intake-form-plan.md) (the *what* and *why*).
-This is the *how* — the steps that can only be done by hand, in order.
-**Date:** 2026-07-13
+This is the *how*.
+**Date:** 2026-07-13 · **Rewritten** for the GitHub Pages build (the Google Forms and Wix
+versions of this runbook are gone; see §8 of the plan for why).
 
-The form itself is built by a script, so the twenty-one questions are not typed in by
-hand. What can't be scripted is the styling (Google exposes no API for a form's theme,
-header image, or fonts) and the Wix page. Those are the steps below.
+The form is a static page in its own public repo. The page itself is built and pushed by
+Claude — nothing below is form-building. What's left is the three things that need *your*
+credentials: the Notion token, the DNS record, and the Apps Script deploy.
 
-Everything here is done once. Budget about half an hour.
-
----
-
-## Step 1 — Build the form (2 minutes)
-
-1. Open [script.google.com](https://script.google.com) → **New project**.
-2. Paste the whole of [`tools/build-intake-form.gs`](../tools/build-intake-form.gs) over
-   the contents of `Code.gs`.
-3. Run the function **`buildIntakeForm`**. Google will ask you to authorize — that's the
-   script asking permission to make a form and a sheet in your own Drive. Approve it.
-4. Open the **Execution log**. It prints four things. Keep them:
-   - the **edit link** (Step 2 uses it)
-   - the **live link** (goes in the coaching email's fallback, and in the embed fallback)
-   - the **responses sheet** link
-   - the **iframe src** (`…/viewform?embedded=true`) — Step 3 uses it
-
-Re-running the script makes a *second* form rather than updating the first. Once it
-exists, edit the form in the Forms UI.
+Budget about 25 minutes, once.
 
 ---
 
-## Step 2 — Style it (10 minutes, in the Forms UI)
+## The shape of it
 
-Open the edit link, then the **paint-palette icon** (Customize theme).
+```
+  [ intake.wolfstrategyllc.com ]        static page, GitHub Pages, holds no secrets
+              │  POST (JSON)
+              ▼
+  [ Apps Script web app ]               holds the Notion token — Step 2
+              │
+              ├──▶ [ Notion database ]  AI Coaching for Professionals → Intake Responses
+              └──▶ [ Google Sheet ]     raw mirror, the safety net
+```
 
-| Setting | Value | Note |
-|---|---|---|
-| **Header image** | `assets/images/wolfpack-intake-header.png` | Upload → *Choose your own*. It's 1600×400; Forms shows it at 800×200 and the 2× source stays crisp on retina. |
-| **Theme colour** | Navy **`#000B29`** — custom hex | ⚠️ **The trap.** When you upload the banner, Forms offers to pick a theme colour *sampled from the image*. It chases the most saturated colour, which here is the **coral**. **Decline it** and type the navy hex in by hand. Coral as a theme colour would splash across every radio button, checkbox, and the Submit button — and the site rations coral precisely so it reads as an accent. |
-| **Background** | The lightest shade Forms derives from navy, or plain white | Either is fine. Clean and legible; the brand lands in the header. |
-| **Header font** | **Roboto**, Bold | Matches the site's headings. |
-| **Question + body font** | **Montserrat** | The site's body font. Forms ships a *curated subset* of Google Fonts, so it may not be in the picker — if it isn't, use **Roboto**. That's a safe fallback, not a compromise: it's already the site's heading face. |
+Three things live outside the repo and must never enter it: the **Notion token**, the
+**Apps Script deployment URL**, and the responses themselves.
 
-Then **Publish** the form (button, top right) and set responders to **anyone with the
-link**. Without this, everyone who clicks the link from the email hits a sign-in wall.
-
-**Check it on a phone before moving on.** It's where most people will fill it out.
-
----
-
-## Step 3 — Put it on the website, off the nav (15 minutes, in the Wix editor)
-
-The form lives at a Wolfpack URL rather than a raw `docs.google.com` one. Site:
-**WolfStrategyLLC** (the live one, not the sandbox).
-
-### Make the page
-
-1. Wix editor → **Pages menu** → **Add Page** → name it **AI Coaching Intake**.
-2. **Page Settings → General** → set the URL slug to **`/ai-coaching-intake`**.
-   That's the link that goes in the coaching email.
-3. Still in the Pages menu, on that page's **⋮** menu → **hide it from the menu**.
-   This is the "off nav" bit: the page is published and reachable by anyone with the
-   link, but it doesn't appear in the site's navigation.
-4. **Page Settings → SEO** → turn **off** "Let search engines find this page." Optional,
-   but this is a private intake for invited people, not a landing page you want indexed.
-
-### Put the form on it
-
-5. **Add → Embed Code → Embed HTML**, then **Enter code**.
-6. Paste [`assets/embed/wix-intake-embed.html`](../assets/embed/wix-intake-embed.html),
-   and make the two edits flagged at the top of that file:
-   - Replace **`FORM_SRC`** with the `?embedded=true` link from Step 1, and
-     **`FORM_SRC_PLAIN`** with the plain live link.
-   - Set the **height**. A cross-origin iframe can't report its own height, so it's
-     hard-coded in three places that must agree: `--form-height` in the CSS, the
-     iframe's `height` attribute, and the height of the Embed HTML **element in the
-     editor**. Start at **4200px**, preview, and trim until the inner scrollbar
-     disappears without leaving a gap below the Submit button.
-
-   Nested scrolling is the thing to avoid here — a form that scrolls *inside* a page
-   that also scrolls feels broken on a phone.
-
-7. **Publish**, then load `wolfstrategyllc.com/ai-coaching-intake` on a phone and
-   actually submit a test response. Delete the test row from the sheet afterwards.
+> The deployment URL is not a secret in the cryptographic sense — the page has to know it, so
+> anyone can read it. It's in the repo. But it *is* a public write endpoint, which is why the
+> relay validates what it's given and the form carries a honeypot.
 
 ---
 
-## Step 4 — Wire it up
+## Step 1 — The Notion integration (5 min)
 
-- [ ] Paste `wolfstrategyllc.com/ai-coaching-intake` into the coaching email before send.
-- [ ] Confirm a test submission lands in the responses sheet.
-- [ ] Copy responses into Notion by hand as they come in. At first-wave volume that's
-      fine; automate only if the volume justifies it.
+The relay writes into Notion as an **internal integration**, not as you and not as Main.
+
+1. Go to <https://www.notion.so/my-integrations> → **New integration**.
+   - Name: **AI Coaching Intake**
+   - Associated workspace: Wolfpack
+   - Capabilities: **Insert content** only. It never needs to read, and it never needs to
+     update. Give it the least it can do the job with.
+2. Copy the **Internal Integration Secret**. It starts `ntn_`. This is the token.
+   **Do not paste it into the repo, a commit, a Notion page, or this file.**
+3. Open the **Intake Responses** database (on the AI Coaching for Professionals product page)
+   → **⋯** → **Connections** → add **AI Coaching Intake**.
+   Without this the integration can see nothing, and the write fails with "object not found" —
+   which looks like a bug and is actually a permissions gap.
 
 ---
 
-## What's deliberately not automated
+## Step 2 — Deploy the relay (10 min)
 
-- **The styling.** Apps Script has no API for a form's theme colour, header image, or
-  fonts. There is no way around Step 2.
-- **The Wix page.** Wix's REST API can create a form *schema*, but it can't place
-  elements on a page or publish a page layout. Page-building is editor work.
-- **Responses → Notion.** Manual at this volume, per the plan.
+1. [script.google.com](https://script.google.com) → **New project** → name it
+   **AI Coaching Intake relay**.
+2. Paste the whole of `relay/intake-relay.gs` from the **`ai-coaching-intake`** repo over
+   `Code.gs`.
+3. **Project Settings** (gear) → **Script Properties** → **Add script property**, twice:
+
+   | Property | Value |
+   |---|---|
+   | `NOTION_TOKEN` | the `ntn_…` secret from Step 1 |
+   | `NOTION_DATABASE_ID` | the Intake Responses database ID (in its URL — the 32-char hex chunk before the `?`) |
+
+   Script Properties is the right home for these: they're server-side, they're not in the
+   script body, and they don't travel if the script is ever shared.
+
+4. **Deploy → New deployment → Web app**:
+   - Execute as: **Me**
+   - Who has access: **Anyone** ← required. The form is on another origin and the visitor is
+     not signed into Google. "Anyone with a Google account" will silently 302 them to a login
+     page and the submit will fail.
+5. Copy the **web app URL** (`https://script.google.com/macros/s/…/exec`).
+6. Send it to Claude, or paste it yourself into `ENDPOINT` at the top of `js/intake.js` in the
+   `ai-coaching-intake` repo, and push.
+
+**Re-deploying after any script edit:** *Deploy → Manage deployments → edit → Version: New
+version.* Skipping this is the classic Apps Script trap — the code changes, the URL keeps
+serving the old version, and you debug a ghost.
+
+---
+
+## Step 3 — Point the domain at it (5 min + DNS wait)
+
+GitHub Pages serves the repo at `wolfpackdata.github.io/ai-coaching-intake` the moment it's
+enabled. This step is what makes the link in the email say `wolfstrategyllc.com`.
+
+1. **In the Wix DNS panel** for wolfstrategyllc.com, add one record:
+
+   | Type | Host / Name | Points to |
+   |---|---|---|
+   | `CNAME` | `intake` | `wolfpackdata.github.io` |
+
+   Note the target is the **user** domain (`wolfpackdata.github.io`), *not* the project path.
+   GitHub routes to the right repo using the `CNAME` file in it, which is already committed.
+
+2. **In the repo:** Settings → Pages → Custom domain → `intake.wolfstrategyllc.com` → Save.
+   Then tick **Enforce HTTPS** once the certificate is issued (GitHub does this automatically;
+   it can take up to an hour after DNS resolves — the tickbox is greyed out until then).
+
+DNS can take anywhere from ten minutes to a few hours. Nothing is broken during that window.
+
+---
+
+## Step 4 — Test it end to end (5 min)
+
+Not optional. Every part of this chain has failed for someone before.
+
+- [ ] Load `intake.wolfstrategyllc.com` **on a phone.** That's where most of them will open it.
+- [ ] Submit a real, complete test response.
+- [ ] Confirm the row lands in the **Notion database**.
+- [ ] Confirm the same row lands in the **Sheet mirror**.
+- [ ] Delete both test rows.
+- [ ] Submit with a required field empty — check the error is legible and the page doesn't
+      lose what was already typed.
+
+If the submit fails, the browser console tells you which half broke: a **CORS error** means the
+Apps Script deployment isn't set to "Anyone"; a **200 with no Notion row** means the integration
+isn't connected to the database (Step 1.3), and the Sheet mirror will have caught the response
+anyway — which is precisely why it's there.
+
+---
+
+## Step 5 — Ship it
+
+- [ ] Paste `https://intake.wolfstrategyllc.com` into the coaching email before send.
+- [ ] Starter-material library (tier × track) — build reactively, only the cells the first wave
+      actually lands in.
+
+---
+
+## Rotating the token
+
+If the token ever leaks, or on any suspicion that it has: revoke the integration at
+<https://www.notion.so/my-integrations>, create a new one, update `NOTION_TOKEN` in Script
+Properties, and **re-deploy a new version**. Nothing in the repo changes — which is the whole
+point of it never having been there.
