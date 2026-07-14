@@ -6,9 +6,9 @@ Usage (from the repo root):
     python tools/new-student.py M
     python tools/new-student.py Miller     # last name also works; the initial is taken
 
-Student IDs are <last-initial><6-digit global counter> — e.g. M000001. The counter
-is a single enrollment sequence across all students, so the next ID is always one
-past the highest number in use, whatever letter it carries.
+Student IDs are <last-initial><3-digit global counter> — e.g. M101. The counter
+is a single enrollment sequence across all students that starts at 101, so the next
+ID is always one past the highest number in use, whatever letter it carries.
 
 The student's real name is never passed to this script and never written to disk.
 Record the ID against the student in the Wolfpack Clients database in Notion.
@@ -23,7 +23,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 STUDENTS = REPO / "students"
 TEMPLATE = STUDENTS / "_template"
-ID_RE = re.compile(r"^([A-Z])(\d{6})$")
+ID_RE = re.compile(r"^([A-Z])(\d{3})$")
+FIRST_NUMBER = 101
 
 
 def next_number() -> int:
@@ -33,7 +34,7 @@ def next_number() -> int:
         for d in STUDENTS.iterdir()
         if d.is_dir() and (m := ID_RE.match(d.name))
     ]
-    return max(used, default=0) + 1
+    return max(used, default=FIRST_NUMBER - 1) + 1
 
 
 def main() -> int:
@@ -51,7 +52,12 @@ def main() -> int:
         print(f"error: template missing at {TEMPLATE}", file=sys.stderr)
         return 1
 
-    student_id = f"{initial}{next_number():06d}"
+    number = next_number()
+    if number > 999:
+        print("error: the 3-digit counter is exhausted (999)", file=sys.stderr)
+        return 1
+
+    student_id = f"{initial}{number:03d}"
     dest = STUDENTS / student_id
     if dest.exists():
         print(f"error: {dest} already exists", file=sys.stderr)

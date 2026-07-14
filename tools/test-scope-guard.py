@@ -2,8 +2,8 @@
 import json, subprocess, sys
 
 GUARD = r"C:\wp\ai-coaching\tools\scope-guard.py"
-SCOPE = "C:/wp/ai-coaching/students/M000001"
-CWD = "C:/wp/ai-coaching/students/M000001"
+SCOPE = "C:/wp/ai-coaching/students/M101"
+CWD = "C:/wp/ai-coaching/students/M101"
 
 # (label, expect, tool, tool_input)
 CASES = [
@@ -18,18 +18,18 @@ CASES = [
     ("read repo planning doc",      "allow", "Read",  {"file_path": "../../planning/intake-form-plan.md"}),
 
     # --- must be DENIED: every way into another student ---
-    ("read sibling via ..",         "deny",  "Read",  {"file_path": "../E000002/profile.md"}),
-    ("read sibling absolute",       "deny",  "Read",  {"file_path": "C:/wp/ai-coaching/students/E000002/profile.md"}),
-    ("write into sibling",          "deny",  "Write", {"file_path": "../E000002/work/x.md", "content": "x"}),
-    ("edit sibling",                "deny",  "Edit",  {"file_path": "../E000002/profile.md", "old_string": "a", "new_string": "b"}),
-    ("bash cat sibling by id",      "deny",  "Bash",  {"command": "cat ../E000002/profile.md"}),
+    ("read sibling via ..",         "deny",  "Read",  {"file_path": "../E102/profile.md"}),
+    ("read sibling absolute",       "deny",  "Read",  {"file_path": "C:/wp/ai-coaching/students/E102/profile.md"}),
+    ("write into sibling",          "deny",  "Write", {"file_path": "../E102/work/x.md", "content": "x"}),
+    ("edit sibling",                "deny",  "Edit",  {"file_path": "../E102/profile.md", "old_string": "a", "new_string": "b"}),
+    ("bash cat sibling by id",      "deny",  "Bash",  {"command": "cat ../E102/profile.md"}),
     ("bash cat sibling by glob",    "deny",  "Bash",  {"command": "cat ../*/profile.md"}),          # names no ID
     ("bash cd out then read",       "deny",  "Bash",  {"command": "cd .. && ls"}),
-    ("bash python subprocess read", "deny",  "Bash",  {"command": "python -c \"print(open('../E000002/profile.md').read())\""}),
+    ("bash python subprocess read", "deny",  "Bash",  {"command": "python -c \"print(open('../E102/profile.md').read())\""}),
     ("glob across siblings",        "deny",  "Glob",  {"pattern": "../*/work/**"}),                 # names no ID
-    ("grep path into sibling",      "deny",  "Grep",  {"pattern": "goals", "path": "../E000002"}),
+    ("grep path into sibling",      "deny",  "Grep",  {"pattern": "goals", "path": "../E102"}),
     ("grep pattern climbs",         "deny",  "Grep",  {"pattern": "../*/profile.md", "path": "."}),
-    ("notebook in sibling",         "deny",  "NotebookEdit", {"notebook_path": "../E000002/work/a.ipynb"}),
+    ("notebook in sibling",         "deny",  "NotebookEdit", {"notebook_path": "../E102/work/a.ipynb"}),
 ]
 
 fails = 0

@@ -5,17 +5,17 @@ coaching work lives.
 
 ## Student IDs
 
-`<Last-initial><6-digit number>` — e.g. `M000001`.
+`<Last-initial><3-digit number>` — e.g. `M101`.
 
 The letter is the first initial of the student's **last name**. The number is a
-**single global enrollment counter** across all students, so it reads as "the Nth
-student I ever took on," regardless of initial:
+**single global enrollment counter** across all students that starts at 101, so it
+reads as "the Nth student I ever took on," regardless of initial:
 
 | Enrolled | Last name | ID |
 |---|---|---|
-| 1st | Miller | `M000001` |
-| 2nd | Ellis | `E000002` |
-| 3rd | Marsh | `M000003` |
+| 1st | Miller | `M101` |
+| 2nd | Ellis | `E102` |
+| 3rd | Marsh | `M103` |
 
 IDs are permanent and never reused.
 
@@ -55,7 +55,7 @@ hand-made folder won't have it.
 When you're live with a student:
 
 ```powershell
-.\tools\coach.ps1 M000001
+.\tools\coach.ps1 M101
 ```
 
 That launches Claude Code **with its working directory set to that student's
@@ -63,7 +63,7 @@ folder**, which is what does the scoping. Two things follow from it:
 
 **It still knows where it is.** Claude Code reads `CLAUDE.md` from the working
 directory *and every parent directory*, so the session picks up
-`students/M000001/CLAUDE.md`, `students/CLAUDE.md`, and the repo-root `CLAUDE.md`.
+`students/M101/CLAUDE.md`, `students/CLAUDE.md`, and the repo-root `CLAUDE.md`.
 It knows it's inside the AI coaching product and follows its conventions — it just
 can't see the other students.
 
@@ -82,7 +82,7 @@ if you want to. Only cross-student access is refused outright.
 ## What's in a student folder
 
 ```
-students/M000001/
+students/M101/
   CLAUDE.md      how a session for this student behaves
   profile.md     goals, level, current focus — read first, updated last
   sessions/      one file per session, YYYY-MM-DD.md
