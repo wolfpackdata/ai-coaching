@@ -1,19 +1,19 @@
 # Worked example — a Beginner AI Toolkit, end to end
 
 A complete, real-looking toolkit built for a student who does not exist. Open
-**[beginner-toolkit-R000000.html](beginner-toolkit-R000000.html)** in any browser — it's
+**[beginner-toolkit-R000.html](beginner-toolkit-R000.html)** in any browser — it's
 the finished artifact, exactly as a student would receive it.
 
 | File | What it is |
 |---|---|
-| [intake-R000000.md](intake-R000000.md) | The **input** — a fabricated intake-form submission, and a section explaining how it routes |
+| [intake-R000.md](intake-R000.md) | The **input** — a fabricated intake-form submission, and a section explaining how it routes |
 | [beginner-toolkit.body.html](beginner-toolkit.body.html) | The **source** — the HTML fragment holding the six sections |
-| [beginner-toolkit-R000000.html](beginner-toolkit-R000000.html) | The **output** — one self-contained file, ~515 KB, no network needed |
+| [beginner-toolkit-R000.html](beginner-toolkit-R000.html) | The **output** — one self-contained file, ~515 KB, no network needed |
 
 Re-render it after editing the fragment:
 
 ```
-python tools/make-toolkit-page.py --id R000000 --body tools/toolkit/example/beginner-toolkit.body.html
+python tools/make-toolkit-page.py --id R000 --body tools/toolkit/example/beginner-toolkit.body.html
 ```
 
 ## The student is Bender, from *Futurama*
@@ -25,9 +25,9 @@ on a call, or pasted into a pitch — and it contains no real person's informati
 go anywhere without a redaction pass. A worked example built from a real student's intake
 could not.
 
-**`R000000` can never collide with a real student.** Student IDs are a last-name initial
-plus a **six-digit global enrollment counter**, and that counter starts at `000001`. There
-is no zeroth student and there never will be, so the example ID is permanently reserved by
+**`R000` can never collide with a real student.** Student IDs are a last-name initial plus a
+**3-digit global enrollment counter**, and that counter starts at **101**
+(`tools/new-student.py`). Nothing below 101 is ever minted, so `R000` is reserved by
 arithmetic rather than by convention. (See the anonymity rule in the repo's
 [CLAUDE.md](../../../CLAUDE.md).)
 

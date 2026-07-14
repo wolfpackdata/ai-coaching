@@ -19,11 +19,11 @@ The fragment is the **editable source**. Ry edits it, re-runs the script, and ge
 page. Never hand-edit the generated HTML — the next run overwrites it.
 
 ```
-python tools/make-toolkit-page.py --id M000003 \
-    --body students/M000003/work/beginner-toolkit.body.html
+python tools/make-toolkit-page.py --id M101 \
+    --body students/M101/work/beginner-toolkit.body.html
 ```
 
-Writes `students/M000003/work/beginner-toolkit-M000003.html` beside the fragment. Both
+Writes `students/M101/work/beginner-toolkit-M101.html` beside the fragment. Both
 files stay in the student's `work/` folder — the fragment because it's the source, the
 page because it's the artifact.
 
@@ -52,7 +52,7 @@ component that isn't here, it almost certainly doesn't.
 ```html
 <div class="idcard">
   <p class="idcard__label">Your student ID with Wolfpack AI Coaching</p>
-  <p class="idcard__id">M000003</p>
+  <p class="idcard__id">M101</p>
   <p class="idcard__blurb">This is the ID you'll see instead of your name …</p>
 </div>
 ```
@@ -92,11 +92,17 @@ wrong. The canonical one is *"a regular chat, not inside a Project."*
 
 **The key note** — `.note note--key`, coral. Exactly one per page, and it goes **directly
 under the prompt block**, where sixty lines of monospace have already put the reader into
-skim mode. It carries the "the blanks are deliberate, fill them in yourself" message.
+skim mode. Its copy is **fixed** (changed 2026-07-14) — use it verbatim:
 
 ```html
-<div class="note note--key"><p>The blanks in square brackets are deliberate …</p></div>
+<div class="note note--key"><p>Read the prompt but do not change it. Claude will ask you
+followup questions to fill-in the blanks or address missing info denoted by square brackets
+in the prompt.</p></div>
 ```
+
+Don't revert to a "fill in the blanks yourself" version: the student pastes the prompt
+unedited and Claude interviews them, so the prompt's Section 4 must ask about the brackets
+(see [toolkit-template.md](toolkit-template.md)).
 
 **The sendoff** — closes the page. Two sentences, nothing to tick.
 

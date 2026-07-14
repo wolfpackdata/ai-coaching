@@ -7,8 +7,8 @@ the stylesheet, both fonts, and the header banner are all inlined as data URIs.
 It is styled from the same brand values as the intake form, so it reads as the
 same product.
 
-    python tools/make-toolkit-page.py --id M000003 \
-        --body students/M000003/work/beginner-toolkit.body.html
+    python tools/make-toolkit-page.py --id M101 \
+        --body students/M101/work/beginner-toolkit.body.html
 
 Writes `beginner-toolkit-<ID>.html` beside the body fragment unless --out says
 otherwise. The fragment is the editable source: change it and re-run. Never
@@ -46,7 +46,9 @@ FONTS = [
     ("Roboto", 700, REPO / "assets" / "fonts" / "roboto-700-latin.woff2"),
 ]
 
-ID_RE = re.compile(r"^[A-Z]\d{6}$")
+# Last-name initial + a 3-digit global enrollment counter that starts at 101.
+# Must agree with tools/new-student.py, which is what actually mints them.
+ID_RE = re.compile(r"^[A-Z]\d{3}$")
 
 
 def die(msg: str) -> "None":
@@ -114,7 +116,7 @@ def check_body(body: str) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--id", required=True, help="student ID, e.g. M000003")
+    ap.add_argument("--id", required=True, help="student ID, e.g. M101")
     ap.add_argument(
         "--body", required=True, type=Path, help="the HTML fragment holding the sections"
     )
@@ -127,7 +129,7 @@ def main() -> int:
     args = ap.parse_args()
 
     if not ID_RE.match(args.id):
-        die(f"'{args.id}' is not a student ID — expected a letter and 6 digits, e.g. M000003")
+        die(f"'{args.id}' is not a student ID — expected a letter and 3 digits, e.g. M101")
 
     if not args.body.is_file():
         die(f"no body fragment at {args.body}")

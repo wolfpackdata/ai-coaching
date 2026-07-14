@@ -127,8 +127,12 @@ rules in every future conversation with me.
 » build note: role and industry; "I'm new to AI — assume I don't know the jargon,
    explain in plain English, and tell me when I'm doing something the hard way";
    what they want out of it ({{GOALS}}); the personal-life half if they have one,
-   stated as separate from work. Leave deliberate bracketed fill-ins —
-   [Fill in: ...] — for anything only they can answer. The blanks are the point.
+   stated as separate from work. Leave **bracketed placeholders — [Fill in: ...] —
+   for anything only the student can answer.** The student does NOT fill these in
+   before pasting; they paste the prompt as-is, and Claude draws the answers out in
+   its Section 4 questions (see the key note under the block, and the note-key copy
+   change of 2026-07-14). Word each bracket as a plain question Claude can ask back —
+   `[Fill in: how big your team is]`, not a fill-in-the-blank worksheet cell.
 
 ## 3. How I'd Like You to Work With Me
 
@@ -142,17 +146,34 @@ rules in every future conversation with me.
 ## 4. Now Please Ask Me About Myself
 
 Once you've saved the above, ask me a few questions — one at a time, in plain
-language — so your memory of me is actually useful. Keep them high-level and easy
-to answer. I'd suggest starting with things like:
+language — so your memory of me is actually useful. Anything I left in [square
+brackets] above is something I haven't answered yet — please ask me about those
+too. Keep them high-level and easy to answer. I'd suggest starting with things
+like:
 
 {{INTERVIEW_QUESTIONS}}
 » build note: about five, drawn from their actual life — workload, biggest
    time-sink, where they want to end up, personal goals, how they like things
    explained. Beginner rule: intuitive questions only, nothing granular.
+   The "[square brackets] above" line is load-bearing now that the student pastes
+   the prompt unedited: it is what turns each [Fill in: …] into a question Claude
+   actually asks, which is what the key note under the block promises.
 
 Ask them conversationally. Don't interrogate me, and don't ask for anything
 granular yet — I'm just getting started.
 ```
+
+» build note: **the key note** — a `.note note--key` block (coral) directly under the code
+block. Its copy is fixed, changed 2026-07-14, and reads exactly:
+
+> Read the prompt but do not change it. Claude will ask you followup questions to fill-in
+> the blanks or address missing info denoted by square brackets in the prompt.
+
+The old copy told the student to fill the blanks in themselves before pasting. That put work
+on the least-confident person at the least-confident moment, and a half-filled prompt reads
+worse than an honest bracket. The new flow is: paste as-is, let Claude interview you. It only
+holds together because the prompt's Section 4 now explicitly asks Claude to cover the
+brackets — keep the two in sync.
 
 ## Section 4 — Check that it worked
 

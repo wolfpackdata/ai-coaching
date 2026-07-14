@@ -1,4 +1,4 @@
-# Intake responses — R000000 (EXAMPLE — not a real student)
+# Intake responses — R000 (EXAMPLE — not a real student)
 
 A fabricated intake submission, used to generate the worked example in this folder.
 The respondent is **Bender Bending Rodríguez**, from *Futurama* — a fictional character,

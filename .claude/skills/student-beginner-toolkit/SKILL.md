@@ -1,6 +1,6 @@
 ---
 name: student-beginner-toolkit
-description: Build a personalized "Beginner AI Toolkit" for an AI-coaching student — a Notion task page holding a sectioned to-do list that takes a total beginner from no Claude account to a working, memory-primed setup, ending in a custom first prompt written for that student's industry, confidentiality obligations, and AI level. Use whenever Ry asks for a beginner toolkit, starter kit, onboarding checklist, or "getting started" material for a student (by student ID, e.g. "make a beginner toolkit for M000003"). Personalizes from the student's intake-form responses and Ry's background notes, asking Ry for anything missing rather than inventing it.
+description: Build a personalized "Beginner AI Toolkit" for an AI-coaching student — a Notion task page holding a sectioned to-do list that takes a total beginner from no Claude account to a working, memory-primed setup, ending in a custom first prompt written for that student's industry, confidentiality obligations, and AI level. Use whenever Ry asks for a beginner toolkit, starter kit, onboarding checklist, or "getting started" material for a student (by student ID, e.g. "make a beginner toolkit for M101"). Personalizes from the student's intake-form responses and Ry's background notes, asking Ry for anything missing rather than inventing it.
 ---
 
 # Build a student's Beginner AI Toolkit
@@ -34,7 +34,7 @@ stating plainly: **the task lives in Notion, where the ID → name mapping is *s
 live.** Linking the task to the student's Wolfpack Clients page is correct and intended.
 What is *not* allowed:
 
-- **The task title uses the student ID only** — `M000003 — Beginner AI Toolkit`. Never
+- **The task title uses the student ID only** — `M101 — Beginner AI Toolkit`. Never
   the student's name.
 - **The task body never uses the student's real name.** Write every section in the second
   person ("you"), addressed to the student. A toolkit written this way needs no name
@@ -65,16 +65,36 @@ under an NDA, their own competitive material). Nobody gets a toolkit without it.
 
 ---
 
-## Step 1 — Resolve the student
+## Step 1 — Resolve *or provision* the student
 
-The invocation names a student ID (`M000003`). Resolve it to their **Wolfpack Clients**
-page: fetch the Clients data source (`collection://399c70e5-c7b4-8034-854f-000b2347b1b6`),
-open the client pages and read their **bodies** — the student ID lives in the page body,
-never a property.
+The invocation identifies the student. **There are two starting points, and the common one
+is a person who isn't a student yet** — a fresh intake lead has an Intake Responses row but
+no client page, no student folder, and no project. Handle whichever you're in:
 
-If the ID resolves to no client page, **stop and tell Ry.** Do not create a client page
-(the Notion SOP forbids creating a client as a side effect), and do not proceed with an
-unlinked task.
+**A — The student already exists.** The invocation names a student ID (`M101`). Resolve it to
+their **Wolfpack Clients** page: fetch the Clients data source
+(`collection://399c70e5-c7b4-8034-854f-000b2347b1b6`), open the client pages and read their
+**bodies** — the student ID lives in the page body, never a property. Find their student
+folder under `students/<ID>/` and their `AI Student: <name>` project. Proceed to Step 2.
+
+**B — The student is new (only an intake row, or just a name).** Three things must exist
+before a toolkit can be built and linked, and none of them may be created as a silent side
+effect — **each needs Ry's go-ahead** (ask once, together, presenting the plan). In order:
+
+1. **A Wolfpack Clients page** — real name as `Account name`, the **student ID written into
+   the page body, never a property** (anonymity, Rule 1). Use the `notion-create-client`
+   skill.
+2. **A student folder** — run `python tools/new-student.py <last-initial>`. **Never hand-make
+   it** (`students/README.md`): the counter is a 3-digit global sequence starting at 101, and
+   only the script stamps a folder that carries the scope guard. Record the resulting ID
+   against the client page's body.
+3. **A project** — the per-student `AI Student: <name>` project (they all share `Project
+   Type: AI Student`, no priority, no repo, product = AI Coaching for Professionals). Use
+   `notion-create-project`, linked to the new client.
+
+If Ry declines any of the three, stop — a toolkit task can't carry its required Project and
+Client links without them, and the anonymity scheme depends on the client page existing to
+hold the name.
 
 ---
 
@@ -160,17 +180,26 @@ Claude**, in their voice, and it is written for a beginner — plain English, no
    - Also always: **the employer's / school's AI policy overrides anything Claude says.**
 2. **Who I am.** Role, industry, AI level ("I'm new to AI — assume I don't know the
    jargon"), what they want out of it, and the personal-life half if they have one. Leave
-   **deliberate bracketed fill-ins** — `[Fill in: your school, year, and the area of law
-   that interests you]` — for anything only the student can answer. The blanks are a
-   feature: they force the student to think about their own answers instead of accepting a
-   template.
+   **bracketed placeholders** — `[Fill in: how big your team is]` — for anything only the
+   student can answer. **The student does not fill these in.** They paste the prompt
+   unedited; Claude draws the answers out through its Section-4 questions. Word each bracket
+   as a plain question Claude can ask back, not a worksheet blank.
 3. **How I'd like you to work with me.** Be direct; don't flatter; ask when context is
    missing rather than guessing; keep it short unless asked to go deep.
 4. **Now ask me about myself.** Claude interviews the student — **one question at a time,
    conversational, high-level.** Suggest five or so starter questions drawn from their
    actual life (workload, biggest time-sink, where they want to end up, personal goals,
-   how they like things explained). For a beginner: **intuitive questions only, nothing
+   how they like things explained), **and one line telling Claude to also ask about
+   anything left in [square brackets] above** — that line is what makes the paste-as-is flow
+   deliver on the key note's promise. For a beginner: **intuitive questions only, nothing
    granular.** Say so in the prompt — "don't interrogate me."
+
+The **key note** directly under the code block (a coral `.note--key`) carries fixed copy,
+changed 2026-07-14: *"Read the prompt but do not change it. Claude will ask you followup
+questions to fill-in the blanks or address missing info denoted by square brackets in the
+prompt."* Don't reword it, and don't reintroduce the old "fill in the blanks yourself"
+framing — the whole point is that the least-confident person at the least-confident moment
+is not asked to edit a prompt.
 
 **Order matters and is not negotiable: confidentiality before memory.** Memory makes a
 confidentiality slip *worse*, not better — a one-time paste becomes persistent and can
@@ -220,9 +249,17 @@ The task template and custom `content` can't be passed in the same call: create 
 (`insert_content`).
 
 **Section 0 is a heading plus a short paragraph** — nothing to tick.
-**Sections 1, 2, 4, and 5 are Notion to-do checkboxes** — the student ticks them off.
+**Sections 1, 2, and 4 are Notion to-do checkboxes** — the student ticks them off.
 **Section 3's prompt is a code block**, so it copies cleanly with one click and no smart
-quotes.
+quotes. It closes with the fixed key-note line ("Read the prompt but do not change it…") as
+a Notion callout (`> 💡 …`), and the page ends on the sendoff.
+
+> ⚠️ **Notion auto-labels a fenced code block's language** — it guessed `javascript` for the
+> prompt on the first real run (`Y101`). It's **cosmetic**: the student copies the text
+> regardless, and it doesn't touch the HTML page, which is the actual deliverable. There's no
+> reliable way to force "plain" through the markdown fence, so don't fight it — just know the
+> Notion mirror may show a stray language tag. If it bothers you, clear it by hand in Notion
+> (the `•••` on the block → language → Plain Text).
 
 ---
 
@@ -234,4 +271,4 @@ and edit before the student ever sees it. Say in one line which confidentiality 
 used and which inputs, if any, you had to guess at.
 
 Commits touching a student go on a `session/<ID>-<date>` branch and reference the **ID
-only** (`docs(students): beginner toolkit for M000003`).
+only** (`docs(students): beginner toolkit for M101`).
