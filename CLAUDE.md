@@ -39,16 +39,50 @@ following around the product — not in active use yet.
 
 ## Students and anonymity
 Per-student work lives in `students/<STUDENT-ID>/`, where a student ID is the first
-initial of the student's last name plus a 6-digit global enrollment counter — `M000001`.
+initial of the student's last name plus a **6-digit global enrollment counter** — the
+number counts every student ever enrolled, regardless of initial, so the third student
+ever taken on is `#000003` whatever their name (`M000001`, `E000002`, `M000003`). IDs are
+permanent and never reused.
 
+### The anonymity rule
 **A student's real name never appears in this repository** — not in a folder name, not in
 a file name, not in file contents, not in a commit message. Students are referred to only
 by their ID. The ID → name mapping lives outside the repo, in the **Wolfpack Clients**
 database in Notion, and only there.
 
-Coaching sessions are run **scoped to one student**: Claude Code is launched with its
-working directory set to that student's folder (`.\tools\coach.ps1 <ID>`), so it inherits
-this file and the product's context but can see only that one student. A `PreToolUse` hook
-(`tools/scope-guard.py`) hard-blocks any reach into another student's folder. Never work
-two students in one session, and never defeat the guard. See
-[students/README.md](students/README.md).
+This holds even when a name comes up in conversation. If Ry or a tutor says a student's
+name aloud in a session, **do not write it into a file** — keep using the ID. If a student
+supplies material that carries their name inside it (a résumé, an email thread, a
+screenshot), it cannot go into `work/` as-is: redact the name first, or say it should stay
+out of the repo. The rule covers the inside of files, not just their titles.
+
+### Scoped sessions
+Coaching sessions run **scoped to one student**: Claude Code is launched with its working
+directory set to that student's folder (`.\tools\coach.ps1 <ID>`), so it inherits this file
+and the product's context but can see only that one student. A `PreToolUse` hook
+(`tools/scope-guard.py`) hard-blocks any reach into another student's folder.
+
+- **Never work two students in one session.** That commingling is what this system exists
+  to prevent.
+- **The guard is authoritative.** If it refuses a call, the request was wrong — not the
+  guard. Never work around it, never propose disabling or editing it, and never suggest
+  reopening the session at the repo root to get past it. If something genuinely is needed
+  from outside the student folder, say so and stop.
+- **Never create a student folder by hand** — `python tools/new-student.py <last-initial>`
+  stamps it from `students/_template`. A hand-made folder carries no guard, so a session
+  opened in it has no protection at all.
+- **Student work is never done in a cloud session.** Claude Code on the web clones the
+  whole repo and runs from its root, where the guard does not load and every student is
+  visible. Local sessions only.
+
+### Working a student session
+`profile.md` is goals/level/current focus; `sessions/` holds one note per session named
+`YYYY-MM-DD.md`; `work/` holds artifacts built with or for the student.
+
+At the end of a session, update `profile.md` — **Current focus** and **Next up** — and
+write the session note. That is what the next session reads first. Commits touching a
+student reference the **ID only** (`docs(students): session notes for M000001`), on a
+`session/<ID>-<date>` branch.
+
+Full operating procedure for tutors: **Scoped Student Session How-To** in Notion, under the
+AI Coaching for Professionals product page. Repo-side detail: [students/README.md](students/README.md).
