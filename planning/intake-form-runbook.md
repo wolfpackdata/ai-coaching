@@ -5,7 +5,7 @@ This is the *how*.
 **Date:** 2026-07-13 · **Rewritten** for the GitHub Pages build (the Google Forms and Wix
 versions of this runbook are gone; see §8 of the plan for why).
 
-The form is a static page in its own public repo. The page itself is built and pushed by
+The form is a static page in its own private repo (GitHub Pro). The page itself is built and pushed by
 Claude — nothing below is form-building. What's left is the three things that need *your*
 credentials: the Notion token, the DNS record, and the Apps Script deploy.
 
@@ -30,7 +30,8 @@ Three things live outside the repo and must never enter it: the **Notion token**
 **Apps Script deployment URL**, and the responses themselves.
 
 > The deployment URL is not a secret in the cryptographic sense — the page has to know it, so
-> anyone can read it. It's in the repo. But it *is* a public write endpoint, which is why the
+> anyone can read it out of the page the browser loads (the repo is private, but the published
+> page is not). But it *is* a public write endpoint, which is why the
 > relay validates what it's given and the form carries a honeypot.
 
 ---

@@ -28,15 +28,17 @@ Work that touches my Notion team space follows the Wolfpack Notion SOP (the
 skills + the `wolfpackdata/wp-notion-team` repo's `docs/notion-sop/`). Nothing here
 overrides it — the live Notion team space is authoritative for icons, templates, and schema.
 
-## The intake form lives in a separate public repo
-**`wolfpackdata/ai-coaching-intake`** — public, cloned locally at `c:\wp\ai-coaching-intake`.
+## The intake form lives in a separate private repo
+**`wolfpackdata/ai-coaching-intake`** — private (GitHub Pro), cloned locally at `c:\wp\ai-coaching-intake`.
 A static page on GitHub Pages at `intake.wolfstrategyllc.com`, plus the Apps Script relay that
 writes responses into Notion. When the intake form comes up, **read that repo** — the code is
 there, not here.
 
-It is deliberately **not** in this repo: Pages on a private repo needs a paid plan, and making
-`ai-coaching` public would expose `students/`. Never move the form here. Never let anything
-student-related go there — it is public.
+It is deliberately **not** in this repo: folding it in would put a public Pages endpoint next to
+`students/`, the exact thing the anonymity rule exists to prevent. The repo is private, so its
+source isn't exposed — **but the form it publishes is still public** (a private repo on Pro still
+serves a public Pages site, which is what the intake form needs). Never move the form here. Never
+let anything student-related go into the intake repo — everything it serves is world-readable.
 
 Planning and rationale stay here: [planning/intake-form-plan.md](planning/intake-form-plan.md)
 (the what and why) and [planning/intake-form-runbook.md](planning/intake-form-runbook.md) (the

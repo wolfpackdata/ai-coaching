@@ -259,10 +259,11 @@ we now own. That's the honest trade, and it's the reason for the relay in §5.2.
 
 ### 5.1 The page
 
-- **Its own public repo**, `wolfpackdata/ai-coaching-intake`, served by GitHub Pages.
-  It **cannot** live in this repo: Pages on a private repo needs a paid plan, and making
-  `ai-coaching` public would expose `students/` — the exact thing the anonymity rule exists to
-  prevent. A public repo holding a public form is the right shape anyway.
+- **Its own private repo** (GitHub Pro), `wolfpackdata/ai-coaching-intake`, served by GitHub Pages.
+  It stays out of this repo: folding it in would put a public Pages endpoint next to `students/` —
+  the exact thing the anonymity rule exists to prevent. The repo is private so its source isn't
+  exposed, but the form it publishes is still public (a private repo on Pro still serves a public
+  Pages site) — which is the right shape for an intake form anyway.
 - **URL: `intake.wolfstrategyllc.com`**, via one CNAME record pointed at GitHub Pages. The link
   in the coaching email is on Ry's own domain and says nothing about GitHub.
 - **One page, five titled sections.** No wizard. Five short screens *feel* shorter than one long
@@ -307,7 +308,7 @@ Hence a **relay**: a small Google Apps Script web app that holds the token serve
   change, or a token that quietly expires can never lose a response. It costs about ten lines,
   and it's ignored until the day it isn't.
 - **The token never enters the repo.** It lives in Apps Script's Script Properties. The repo is
-  public; this is not a detail to get casual about.
+  private now, but the token still never belongs in it; this is not a detail to get casual about.
 - **Spam:** a honeypot field plus a minimum time-to-complete check. The endpoint is public, so
   something will eventually find it. Neither costs the real respondent anything.
 
@@ -438,7 +439,7 @@ first one.
 | 3 | Company name | **Optional**, not required. |
 | 4 | Confidentiality options | Add **student / education records** alongside health, financial, and legal. |
 | 5 | Optional links | Add **LinkedIn** and **GitHub** URL fields, both optional. |
-| 6 | **Platform** | **A standalone web page**, hand-built, hosted free on **GitHub Pages** from its own public repo `wolfpackdata/ai-coaching-intake`. (§5) |
+| 6 | **Platform** | **A standalone web page**, hand-built, hosted on **GitHub Pages** from its own private repo (GitHub Pro) `wolfpackdata/ai-coaching-intake`. (§5) |
 | 7 | **URL** | **`intake.wolfstrategyllc.com`** — GitHub Pages behind a CNAME on Ry's own domain. (§5.1) |
 | 8 | **Look** | **Dark, like the site.** Navy page, the existing banner, coral on the Submit button and the selected states only. (§6) |
 | 9 | **Layout** | **One page, five sections.** No wizard. (§5.1) |
