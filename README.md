@@ -15,6 +15,7 @@ planning, curriculum, and assets; code is a supporting cast member.
 | `students/` | One folder per student, named by **student ID**. Everything specific to a given student lives here. See [students/README.md](students/README.md). |
 | `assets/images/` | The image library used in tutoring material. Kept in-repo so more can be produced from it and so it stays available as context. |
 | `tools/` | Small coding elements. Two kinds: tools that help *run* the tutoring, and teaching tools built *for* students that become useful business tools for them. |
+| `outreach/` | Prospect- and student-facing communications: reusable email templates and the like. |
 | `social/` | Brand and social-media content. Placeholder for now — not in active use. |
 
 A coding element that outgrows `tools/` graduates to its own repository.
