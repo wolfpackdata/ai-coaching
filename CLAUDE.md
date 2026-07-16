@@ -7,7 +7,8 @@ selected subfolder name.
 
 ## GitHub workflow
 This repo follows the Wolfpack GitHub SOP (the `github-gitflow` and `create-github-issue`
-skills + the `wolfpackdata/wp-github-sop` repo) for commits, labels, and issue handling —
+skills + the [`wolfpackdata/wp-github-sop`](https://github.com/wolfpackdata/wp-github-sop)
+repo) for commits, labels, and issue handling —
 **with the lighter `main`-only branching profile**, because this is a business/content
 repo, not a coding project:
 
@@ -27,6 +28,10 @@ Work that touches my Notion team space follows the Wolfpack Notion SOP (the
 `notion-create-project` / `-task` / `-product` / `-client` and `notion-link-task-github`
 skills + the `wolfpackdata/wp-notion-team` repo's `docs/notion-sop/`). Nothing here
 overrides it — the live Notion team space is authoritative for icons, templates, and schema.
+Full SOP page (readable from any session, mobile included):
+[Wolfpack Notion SOP](https://app.notion.com/p/39dc70e5c7b481078ab8e2f2de4603b8). If that
+link doesn't resolve, warn Ry it's dead, then search the Notion teamspace for the
+*Wolfpack Notion SOP* page to recover the current URL.
 
 ## The intake form lives in a separate private repo
 **`wolfpackdata/ai-coaching-intake`** — private (GitHub Pro), cloned locally at `c:\wp\ai-coaching-intake`.
@@ -82,7 +87,18 @@ This holds even when a name comes up in conversation. If Ry or a tutor says a st
 name aloud in a session, **do not write it into a file** — keep using the ID. If a student
 supplies material that carries their name inside it (a résumé, an email thread, a
 screenshot), it cannot go into `work/` as-is: redact the name first, or say it should stay
-out of the repo. The rule covers the inside of files, not just their titles.
+out of the repo. The rule covers the inside of files, not just their titles. The intent is
+that the name **disappears with the session** — nothing Claude writes should carry it, so
+that once the conversation is over the ID is the only trace that persists.
+
+**If a student is named who has no ID yet, stop before writing anything.** Do not invent a
+filename, a folder, or file contents from the name. Ask Ry to assign an ID, and suggest one
+from the scheme: the correct first initial of the student's last name, plus the next value
+of the global counter (starting at 101) **if that value is knowable in this session**. In a
+scoped session Claude can see only one student's folder — the guard blocks the rest — so the
+next counter number usually **cannot** be computed here; in that case propose `<initial>?`
+and ask Ry for the number rather than guessing it. Only `tools/new-student.py <last-initial>`
+may actually create the folder — never hand-stamp one.
 
 ### Scoped sessions
 Coaching sessions run **scoped to one student**: Claude Code is launched with its working
