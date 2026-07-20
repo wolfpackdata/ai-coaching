@@ -313,6 +313,22 @@ h1 {
           user-select: all;
 }
 
+/* ---------- Links ---------- */
+
+/* The toolkit itself carries no links, but other handouts rendered through this
+   shell may (a phone number, say). Rest in light grey, warm to coral when
+   reached for — the site's own link logic, borrowed from the welcome page. */
+a {
+  color: var(--light-grey);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 1px;
+  transition: color .12s ease, border-color .12s ease;
+}
+a:hover,
+a:focus-visible { color: var(--coral); border-color: var(--coral); }
+a:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
 /* ---------- Sendoff ---------- */
 
 /* Closes the page. Not a section — there is nothing to do here, which is the
@@ -377,6 +393,7 @@ h1 {
   .section__note, .checklist p, .idcard__blurb, .note, .sendoff p { color: #40485F; }
   .callout,
   .note--key { background: #fff; border-color: var(--coral); color: #000B29; }
+  a { color: inherit; border-color: #BFC2CA; }
   .sendoff { border-top-color: var(--coral); }
   .section, .checklist li, .prompt, .sendoff { break-inside: avoid; }
   .section__title { border-color: #BFC2CA; }
