@@ -14,6 +14,15 @@ Writes `beginner-toolkit-<ID>.html` beside the body fragment unless --out says
 otherwise. The fragment is the editable source: change it and re-run. Never
 hand-edit the generated HTML — the next run overwrites it.
 
+The same shell also renders generic (non-student) handouts — e.g. the Session 1
+homework page that goes to every student. Omit --id and give the two things the
+ID would otherwise supply, a title and an output path:
+
+    python tools/make-toolkit-page.py \
+        --title "Session 1 — Homework & Practice" \
+        --body sessions/session-1-homework.body.html \
+        --out ../ai-coaching-intake/session-1-homework.html
+
 Why a script instead of writing the HTML directly: the inlined assets are ~400KB
 of base64. That is not something to type, paste, or trust an editor with.
 
@@ -116,11 +125,14 @@ def check_body(body: str) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--id", required=True, help="student ID, e.g. M101")
+    ap.add_argument("--id", help="student ID, e.g. M101 (omit for a generic handout)")
     ap.add_argument(
         "--body", required=True, type=Path, help="the HTML fragment holding the sections"
     )
     ap.add_argument("--out", type=Path, help="output path (default: beside --body)")
+    ap.add_argument(
+        "--title", help="page title (default: 'Beginner AI Toolkit — <ID>')"
+    )
     ap.add_argument(
         "--force",
         action="store_true",
@@ -128,8 +140,11 @@ def main() -> int:
     )
     args = ap.parse_args()
 
-    if not ID_RE.match(args.id):
-        die(f"'{args.id}' is not a student ID — expected a letter and 3 digits, e.g. M101")
+    if args.id:
+        if not ID_RE.match(args.id):
+            die(f"'{args.id}' is not a student ID — expected a letter and 3 digits, e.g. M101")
+    elif not (args.title and args.out):
+        die("without --id, both --title and --out are required")
 
     if not args.body.is_file():
         die(f"no body fragment at {args.body}")
@@ -148,7 +163,7 @@ def main() -> int:
 
     html = SHELL.read_text(encoding="utf-8")
     for token, value in {
-        "{{TITLE}}": f"Beginner AI Toolkit — {args.id}",
+        "{{TITLE}}": args.title or f"Beginner AI Toolkit — {args.id}",
         "{{FONTS}}": font_css(),
         "{{STYLE}}": STYLE.read_text(encoding="utf-8"),
         "{{BANNER}}": data_uri(BANNER, "image/png"),
