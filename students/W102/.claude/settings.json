@@ -1,0 +1,19 @@
+{
+  "$comment": "Scope guard for a single-student session. Stamped out by tools/new-student.py, which fills in the absolute paths. The hook blocks any tool call that reaches into another student's folder, and fails closed. Do not remove.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|Glob|Grep|Bash|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/ryanp/AppData/Local/Python/pythoncore-3.14-64/python.exe",
+            "args": ["C:/wp/ai-coaching/tools/scope-guard.py", "C:/wp/ai-coaching/students/W102"],
+            "timeout": 10,
+            "statusMessage": "Checking student scope"
+          }
+        ]
+      }
+    ]
+  }
+}
