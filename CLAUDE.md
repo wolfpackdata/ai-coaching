@@ -17,6 +17,13 @@ repo, not a coding project:
   batch, an app prototype). Merge it into `main` when Ry says to merge, or when the chunk
   is plainly finished — then start the next branch. No issue-per-branch requirement, no
   PR ceremony, no `fixed-on-develop` label.
+- **Push `main` immediately after every merge.** The merge is not the end of a chunk —
+  `git push origin main` is. This is spelled out because nothing else forces it: under the
+  full SOP a push is only ever a side effect of opening a PR, so dropping the PR ceremony
+  silently dropped the push with it. There is no cue to catch the miss either — a
+  merged-and-deleted branch looks finished and the working tree reads clean, so unpushed
+  student work sits on one disk until someone thinks to check. **A session that ends with
+  `main` ahead of `origin/main` has not finished.**
 - Commits still use **Conventional Commits with an area scope** (`docs(sessions): …`,
   `feat(tools): …`, `chore(assets): …`).
 - **Issues stay open until Ry verifies them** — never use closing keywords.
