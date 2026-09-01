@@ -26,3 +26,6 @@ venv/
 
 # Fonts fetched by tools/make-intake-banner.py
 tools/.fonts/
+
+# Codex review evidence packs (wp-github-sop topic 08) - never committed
+.code-review-runs/
