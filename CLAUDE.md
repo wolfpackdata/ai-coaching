@@ -29,6 +29,9 @@ repo, not a coding project:
 - **Issues stay open until Ry verifies them** — never use closing keywords.
 - Coding elements that grow into real applications may graduate to their own repo; when
   that happens they follow the full SOP there.
+- Risk-tiered changes — auth, data migration, security, release tooling, CI/rulesets, or
+  the SOP and skills other agents obey — and every release PR take the **AI-review stage**
+  (Codex as the AI Reviewer) before merge; see `docs/sop/10-ai-review.md` in that repo.
 
 ## Notion workspace
 Work that touches my Notion team space follows the Wolfpack Notion SOP (the
