@@ -66,7 +66,7 @@ soon!</p>
 
 <p>Setting up should be smooth, but if you get stuck anywhere — installing the app, turning on
 memory, any of it — just reply to this email, or call or text your tutor at
-<a href="tel:+14153719613">415-371-9613</a>. Glad to help any time leading up to our first
+<a href="tel:+1xxxxxxxxxx">xxx-xxx-xxxx</a>. Glad to help any time leading up to our first
 session; no question is too small.</p>
 
 <p>Warmly,<br>
@@ -106,7 +106,7 @@ Thanks for booking our first session — I'm really looking forward to it. See y
 >> end pick-one <<
 
 Setting up should be smooth, but if you get stuck anywhere — installing the app, turning on
-memory, any of it — just reply to this email, or call or text your tutor at 415-371-9613.
+memory, any of it — just reply to this email, or call or text your tutor at xxx-xxx-xxxx.
 Glad to help any time leading up to our first session; no question is too small.
 
 Warmly,
